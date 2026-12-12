@@ -460,16 +460,119 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #stage.meeting #scene,#stage.meeting .shield-label,#game.meeting #rack-title>svg,#game.meeting #confirm>svg{display:none}
 #stage.meeting[data-decision="approved"] #meeting-minutes{color:#c4f6ac;border-color:#a4ca91}
 #stage.meeting[data-decision="revise"] #meeting-minutes{color:#ffddac;border-color:#e8b880}
-#mock-card{margin-block:22px}#mock-card h2,#mock-view h2{margin-top:0}.mock-links{display:flex;gap:12px;flex-wrap:wrap}.mock-links a{min-width:100px;text-align:center}
-#mock-form fieldset{padding:0;border:0;margin:0 0 18px;min-width:0}#mock-stem{font-weight:700;font-size:1.16rem;margin-bottom:14px}#mock-options{display:grid;gap:8px}#mock-options label{display:flex;gap:12px;align-items:baseline;background:#292435;border:1px solid #706583;border-radius:5px;color:#fcf5ff;padding:12px;cursor:pointer}#mock-options label:has(:checked){border-color:#cbf39a}#mock-options input{accent-color:#b1dc83}.mock-active .blaster .weapon{width:64px;max-height:40px}.mock-active .blaster .choice-name{font-weight:bold;overflow-wrap:anywhere;line-height:1.25}.mock-active .answer-rack .blaster{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 32px;height:auto;min-height:62px}.mock-active .blaster .option-row{pointer-events:none}#mock-review-list details{padding:.8em 0;border-top:1px solid #655975}#mock-review-list summary{cursor:pointer}#mock-view{padding-block:20px}#mock-verdict{margin-block:14px}
+.mock-active .blaster .weapon{width:64px;max-height:40px}.mock-active .blaster .choice-name{font-weight:bold;overflow-wrap:anywhere;line-height:1.25}.mock-active .answer-rack .blaster{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 32px;height:auto;min-height:62px}.mock-active .blaster .option-row{pointer-events:none}#mock-verdict{margin-block:14px}
 #mock-timer-bar{position:sticky;top:0;z-index:16;display:flex;pointer-events:none;justify-content:flex-end;max-width:1180px;margin-inline:auto;padding:8px clamp(12px,3vw,26px) 0}
 #mock-timer-bar[hidden]{display:none}
 #mock-timer{border:1px solid #8d7daf;border-radius:6px;background:#211a30;color:#f6eeff;padding:7px 10px;white-space:nowrap;font:700 14px monospace;font-variant-numeric:tabular-nums}
 #mock-timer[data-low="true"]{border-color:#eac189;color:#ffdbad}
+/* Final exam flight deck */
+.da{--p:#c7b9ff;--ink:#101027;--cool:#8ce5ed;--hit:#ccf990;--miss:#ffb599;--line:#4b4874;--dim:#c0c3df;color:#faf9ff;font:16px/1.5 var(--sans);overflow-wrap:anywhere}
+.da *{box-sizing:border-box}.da a{color:var(--cool);text-underline-offset:4px}
+.da :is(h2,h3,p){margin:0}.da h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;line-height:1.12}.da h3{font-size:20px;letter-spacing:-.02em}.da small,.da .dim{color:var(--dim);font-size:14px}.da small{display:block}
+.da button,.da .link{display:inline-flex;gap:9px;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;background:#242344;border:1px solid #595789;color:#f4f2ff;border-radius:9px;text-decoration:none;font-weight:680;line-height:1.35;transition:background .16s,border-color .16s,transform .16s;text-align:center}
+.da :is(button,.link):hover:not(:disabled){border-color:#c6b7ff;background:#37325f}.da :is(button,.link):active:not(:disabled){transform:translateY(2px)}
+.da :is(button,.link):focus-visible,.da select:focus-visible{outline:3px solid #fee497;outline-offset:3px}
+.da :is(button,.link).go{background:var(--hit);color:#162130;border-color:#ddffb8;box-shadow:0 3px #648c60}.da :is(button,.link).go:hover:not(:disabled){background:#e4ffbb}
+.da button:disabled{opacity:.48}.da button[aria-pressed=true]{background:#3f3861;color:#f9e499;border-color:#ecc97b}.da .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.da .spread{justify-content:space-between}
+.da .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.da .muted{color:var(--dim)}.da .right{color:var(--hit)}.da .wrong{color:var(--miss)}.da .cyan{color:var(--cool)}
+.da .panel,.da.deck{background:#171934f7;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3.3vw,32px);box-shadow:0 8px 20px #08082150}
+.da.deck{padding:0;margin:18px 0;overflow:hidden;background:linear-gradient(120deg,#171938 12%,#252150 62%,#2a2057)}
+.da .orbit{position:relative;isolation:isolate;overflow:hidden;padding:clamp(18px,3vw,30px);min-height:192px;display:flex;align-items:center}
+.da .orbit-art{position:absolute;z-index:-1;right:0;top:0;width:55%;height:100%;pointer-events:none}.da .ship{animation:dadrift 6s ease-in-out infinite}.da .star{animation:dashine 2.8s ease-in-out infinite}
+@keyframes dadrift{50%{transform:translate(3px,-4px)}}@keyframes dashine{50%{opacity:.4}}
+.da .orbit .stack{gap:10px;max-width:65%}.da .orbit p{color:#dbd7fa}.da .lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.da a.lane{padding:17px 18px;background:#161832;color:#faf9ff;text-decoration:none;display:grid;gap:4px;position:relative;align-content:start}
+.da .lane:after{content:"↗";position:absolute;right:15px;top:14px;color:#aaa8d0}.da a.lane:hover,.da a.lane:focus-visible{background:#2a2850}
+.da .lane svg{height:25px;width:25px;margin:0 0 6px}.da .lane b{font-size:17px;letter-spacing:-.02em}.da .lane small{line-height:1.35}
+#prep-view{max-width:930px;padding-bottom:85px}#prep-view .topline,.da .topline{margin-bottom:16px}.da .topline a{color:#e1dafa;font-weight:650}
+.da .mode{display:grid;grid-template-columns:1fr 1fr;gap:14px}.da .mode button{display:grid;justify-items:start;align-content:start;text-align:left;padding:20px;gap:9px}.da .mode b{font-size:21px}.da .mode button[aria-pressed=true]{background:#243948;border-color:var(--cool);color:var(--cool)}
+.da .mode small{font-weight:500;line-height:1.55}.da select{background:#222446;color:inherit;border:1px solid #686397;border-radius:9px;min-height:46px;padding:8px;font:inherit;width:100%;max-width:100%}
+.da .measure{background:#373959;border-radius:8px;display:flex;height:7px;overflow:hidden}.da .measure i{display:block;background:var(--cool);transition:width .28s ease}.da .measure i.good{background:var(--hit)}.da .measure i.bad{background:var(--miss)}
+.da .stem{font-size:clamp(18px,2vw,21px);line-height:1.56;letter-spacing:-.01em;font-weight:620;white-space:pre-line}
+.da button.choice{width:100%;display:flex;justify-content:flex-start;align-items:center;padding:13px 15px;text-align:left;font-weight:550;gap:13px;line-height:1.45}.da .choice span:first-child{font:700 15px var(--mono);background:#12162f;color:#d8d4fa;border:1px solid #65658b;padding:6px 9px;border-radius:6px}
+.da .choice[aria-pressed=true]{color:#f5faff;background:#243955;border-color:var(--cool)}.da .choice[aria-pressed=true] span:first-child{background:var(--cool);color:#101831}
+.da .choice:disabled{opacity:1}.da .choice.correct{border-color:var(--hit);background:#253937}.da .choice.incorrect{border-color:var(--miss);background:#422939}
+.da .note{background:#11152e;color:#e4e2ff;border-radius:8px;padding:14px 16px;border-left:3px solid var(--cool);line-height:1.55}.da .note strong{color:var(--cool)}.da .note p{margin:6px 0}.da .note.bad{border-color:var(--miss)}
+.da details>summary{cursor:pointer;padding:10px 0;font-weight:670;color:#dbd5ff}.da .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(43px,1fr));gap:6px;padding-block:12px}
+.da .map button{font:650 14px var(--mono);padding:0;position:relative}.da .map .answered{background:#274344;color:var(--hit);border-color:#5a8975}.da .map .marked:after{content:"";width:7px;height:7px;border-radius:50%;background:#ffda80;position:absolute;top:4px;right:4px}.da .map [aria-current=true]{outline:2px solid #fff;outline-offset:0}
+.da .score{--degree:0deg;width:115px;height:115px;border-radius:50%;background:radial-gradient(circle,#171934 59%,transparent 60%),conic-gradient(var(--hit) var(--degree),#3a3b58 0);display:grid;place-items:center;font-size:27px;letter-spacing:-.04em;font-weight:800}
+.da .summary{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.da .item{border-top:1px solid #444566;padding:14px 0;display:grid;gap:8px}.da .item .row{gap:6px 14px}
+.da .tags button,.da .tags a{padding:8px 12px;font-size:14px}.da .list{max-height:66vh;overflow:auto;padding-right:6px;scrollbar-color:#787398 transparent}.da .list summary{line-height:1.5}
+.da .chip{font:600 13px/1.5 var(--mono);color:var(--cool)}.da .topic-name{font-weight:690}.da .panel>h2:focus,.da h2[tabindex]:focus{outline:0}
+#prep-flagbar{margin:12px 0}#prep-clue{margin:12px 0}#prep-warning{color:#ffdbac;background:#342635;text-align:center;padding:9px;font-size:14px}
+#prep-title,#course-directory{scroll-margin-top:22px}#prep-view .row button{max-width:100%}
+@media(max-width:720px){.da .lanes{grid-template-columns:1fr 1fr}.da .orbit .stack{max-width:86%}.da .orbit-art{width:56%;right:-8%;opacity:.78}.da .orbit h2{font-size:27px;max-width:68%}.da .orbit p{font-size:14px;max-width:78%}.da .orbit .row{gap:9px}.da .orbit .link{padding:10px 13px;font-size:14px}.da .orbit{padding:18px}.da .lane b{font-size:16px}.da a.lane{padding:14px}.da .mode{grid-template-columns:1fr}.da .mode button{padding:14px}.da .summary{gap:14px}.da .score{width:86px;height:86px;font-size:23px}.da .summary>div:last-child{flex:1;min-width:138px}.da .stack{gap:13px}.da .chip{font-size:12px}.da button{padding:9px 12px}.da button.choice{padding:12px 11px}.da .orbit:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#171938 8%,#18183abc 48%,transparent 79%);z-index:-1}.da .orbit-art{z-index:-2}.da .lane small{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.da *{animation:none!important;transition:none!important}}
+
+.da .soundline{padding:10px 18px;background:#14162df2;border-top:1px solid var(--line);font-size:14px;display:flex;gap:12px 25px;align-items:center;flex-wrap:wrap;color:var(--dim)}
+.da .soundline label{display:flex;gap:9px;align-items:center;min-height:36px;cursor:pointer}.da .soundline input{accent-color:var(--cool);margin:0}.da .soundline input[type=range]{width:104px}.da .soundline input[type=checkbox]{height:18px;width:18px}.da .soundline output{font:13px var(--mono);min-width:4ch}
+.da .soundline a{margin-left:auto;display:inline-flex;align-items:center;min-height:36px}.da .note strong{display:block}#prep-clue>strong{display:block;margin-bottom:10px}
+@media(max-width:560px){.da .soundline{gap:2px 14px;padding:8px 14px}.da .soundline label:first-child{width:100%}.da .soundline input[type=range]{width:44%}.da .soundline a{margin-left:0}.da .mode small{font-size:14px}}
+
+/* Study controls and the interactive atlas */
+.da .plusgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#4c4b72;border-top:1px solid #49496c}
+.da .plusgrid a{padding:18px 15px;display:flex;align-items:center;gap:12px;background:linear-gradient(118deg,#212849,#191c3d);text-decoration:none;color:white;line-height:1.25;transition:background .2s}
+.da .plusgrid a:nth-child(2){background:linear-gradient(110deg,#312553,#201e41)}
+.da .plusgrid a:hover,.da .plusgrid a:focus-visible{background:#3b396a}
+.da .plusgrid a svg{flex:none;width:48px;height:48px;transition:transform .25s}
+.da .plusgrid a:hover svg{transform:translateY(-3px) rotate(5deg)}
+.da .plusgrid small{font-size:13px;margin-top:4px}.da .plusgrid b{font-size:16px}
+.da .soundline{gap:6px 18px}.da .soundline label,.da .options label{display:flex;align-items:center;gap:9px;min-height:42px}
+.da .options{border-top:1px solid #474668;padding:8px 18px 12px;background:#151630}.da .options summary{font-size:15px}
+.da .options .row{gap:4px 25px}.da label input{accent-color:#a5e0f2}.da .options input[type=checkbox]{width:19px;height:19px}
+.da .sharecode{background:#0e122b;border:1px solid #726d9e;color:#e3e8ff;font:16px var(--mono);border-radius:9px;padding:13px 14px;width:100%;min-width:0}
+.da .ticket{padding:18px;border-radius:14px;background:linear-gradient(120deg,#242749,#222147);border:1px solid #525788;border-left:4px solid #81d7e6}
+.da .galaxy{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;background:radial-gradient(ellipse at 80% 22%,#45377c73,transparent 58%),radial-gradient(ellipse at 23% 86%,#255f764d,transparent 57%),radial-gradient(#c5efff99 .8px,transparent 1px) 1px 9px/69px 59px,radial-gradient(#cabff27a .65px,transparent 1.1px) 7px 2px/39px 29px,#0e102a;border-radius:12px;padding:10px}
+.da .legend{gap:5px 16px;font-size:14px}
+.da .world{background:transparent;border:1px solid transparent;min-width:0;flex-direction:column;align-self:stretch;padding:11px 2px;font-size:13px;font-weight:600;line-height:1.23;gap:6px}
+.da .world small{font:12px var(--mono);color:var(--planet)}
+.da .world[aria-pressed=true]{border-color:var(--planet);background:#383660bb;color:#fff}
+.da .world .planet{width:34px;height:34px;border-radius:50%;position:relative;margin:4px auto 6px;box-shadow:0 0 19px -6px var(--planet),inset 3px 3px 4px #faffff65,inset -6px -4px 9px #100f38aa;background:linear-gradient(154deg,#fff2 30%,#362b5925 31% 37%,transparent 38% 55%,#17113b38 56% 64%,transparent 65%),var(--planet);transform:rotate(var(--tilt));transition:scale .2s}
+.da .planet:after{content:"";position:absolute;inset:16% 46% 68% 24%;background:#fff5;border-radius:60%}
+.da .ringed:before{content:"";position:absolute;inset:35% -27%;border:2px solid var(--planet);border-top-color:#ffffff44;border-radius:50%;transform:rotate(-12deg)}
+.da .world:hover .planet,.da .world[aria-pressed=true] .planet{scale:1.13}
+.da .mapread{display:grid;gap:12px;padding-top:5px}
+.da .pair-card{justify-content:space-between;text-align:left;padding:15px;gap:15px}.da .pair-card small{font-weight:450}.da .pair-card .chip{flex:none}
+.da .alertin{border-color:#ffbf95;background:#342539}.da .alertin strong{color:#ffcb94}.da .case-next{margin-top:10px;font-size:15px}
+.da .topline{gap:8px}.da .topline .link,.da .topline button{font-size:14px;padding:9px 13px}
+.da .event-switch{display:flex;align-items:center;gap:9px;padding-block:5px}.da .event-switch input{width:19px;height:19px}
+#da-finale{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:32}#da-finale i{position:absolute;top:-20px;width:7px;height:13px;animation:dafall 1.65s cubic-bezier(.22,.5,.56,.85) both}
+@keyframes dafall{0%{transform:translateY(-4vh) rotate(0)}100%{opacity:0;transform:translate(23px,106vh) rotate(460deg)}}
+@keyframes daappear{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes daGlow{from{box-shadow:inset 0 0 0 transparent}to{box-shadow:inset 0 0 25px #9cb7ff44}}
+@media(prefers-reduced-motion:no-preference){
+#prep-view>.panel,#game:not([hidden]) .brief,#lecture-menu:not([hidden])>.lecture-intro,.alertin,.mapread{animation:daappear .22s ease-out}
+#stage.streak-active{animation:daGlow 1.7s ease-in-out infinite alternate}
+#stage[data-power="high"]{outline:2px solid #f5cb79;outline-offset:1px}
+}
+#game .brief:before{background:var(--sector-color,#c2a2ea)}
+#game .answer-rack{background:radial-gradient(ellipse at 100% 0,var(--sector-glow,#51497750),transparent 80%),#161a2bf2}
+#game .stage{border-color:var(--sector-color,#69617c)}
+body.da-focus *,body.da-focus *:after,body.da-focus *:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.da-focus :is(#stage,#shuttle-lane,#comet-field,.arrival,.orbit-art,.weapon,.choice-pulse,#think-clock,#da-finale,#streak-callout,#rack-title svg,#confirm svg){display:none!important}
+body.da-focus #home>.welcome{display:block;min-height:0}
+body.da-focus #game .playfield{display:block}body.da-focus .answer-rack .choices{display:grid;grid-template-columns:1fr;gap:12px}
+body.da-focus #game .answer-rack .blaster{height:auto;min-height:60px;padding:14px 40px;justify-content:flex-start;flex-direction:row}
+body.da-focus .answer-rack .option-row{position:absolute;inset:0 10px;pointer-events:none}body.da-focus .slot-word{display:none}
+body.da-focus #game .choice-name{font-size:17px;font-weight:620;line-height:1.5;text-align:left;overflow-wrap:anywhere;margin:0}
+body.da-focus #game .brief{background:#f7f5f2}body.da-focus #game.wrap{max-width:900px}body.da-focus #game .brief p{line-height:1.65}
+@media(max-width:850px){.da .galaxy{grid-template-columns:repeat(5,minmax(0,1fr))}.da .plusgrid a{flex-direction:column;align-items:start}.da .plusgrid a svg{width:40px;height:40px}}
+@media(max-width:600px){.da .galaxy{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:5px}.da .world{font-size:12px;padding:8px 1px}.da .world .planet{width:26px;height:26px}.da .plusgrid a{gap:6px;padding:11px 9px}.da .plusgrid b{font-size:14px}.da .plusgrid small{font-size:12px}.da .plusgrid svg{max-width:34px}.da .topline .link,.da .topline button{font-size:13px;padding:8px}.da .pair-card{flex-wrap:wrap}.da .ticket{padding:12px}.da .mapread{position:sticky;bottom:0;background:#181935fa;padding:12px;border-radius:10px;border:1px solid #595783;z-index:3}.da .mapread h3{font-size:16px}.da .mapread .row{gap:5px}.da .mapread :is(button,.link){font-size:13px;padding-inline:9px}.da .mapread{gap:6px}.da .legend{font-size:12px}}
+@media(max-height:540px){.da .mapread{position:static}}
+
+
+body.da-less *,body.da-less *:before,body.da-less *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.da-focus .da .orbit .stack{max-width:100%}body.da-focus .da .orbit :is(h2,p){max-width:100%}
+body.da-focus #game .answer-rack .option-index{font-size:12px}
+.da .world{scroll-margin-top:60px}
+.da .options input[type=range]{width:100px}
+.da .soundline #da-focus{font-size:14px;min-height:38px}
+#game{background:radial-gradient(ellipse at 5% 25%,var(--sector-glow,transparent),transparent 63%)}
+.da .duel-scores{display:grid;grid-template-columns:1fr 1fr;gap:16px}.da .duel-scores strong{font-size:clamp(22px,5vw,34px)}.da .duel-scores>div{padding:14px;background:#10142e;border-radius:12px}.da .ticket input.sharecode{font-size:14px} .da .ticket .row button{flex-grow:1}
 </style>
 </head>
 <body>
-<div id="comet-field" aria-hidden="true"></div>
+<div id="da-finale" aria-hidden="true"></div><div id="comet-field" aria-hidden="true"></div>
 <header><div class="wrap mast"><h1 class="brand" aria-label="Dose Arcade">
 <svg class="logo" aria-hidden="true" viewBox="0 0 40 40" shape-rendering="crispEdges"><path fill="#090b12" d="M19 3h12v3h5v5h3v11h-4v4h-4v4h-4v4h-4v4H9v-3H4v-5H1V19h4v-4h5v-5h5V6h4z"/><path fill="#aca0d9" d="M20 5h10v3h4v5h2v7h-4v4h-4v4h-4v4h-4v3H10v-3H6v-4H4v-8h4v-4h4v-4h4V8h4z"/><path fill="#d2f68c" d="M20 5h10v3h4v5h2v7h-4v4h-4v3h-4v-4h-4v-4h-4v-4h-4v-3h4V8h4z"/><path fill="#f0ffcf" d="M20 8h9v3h-8v3h-4v-3h3z"/><path fill="#f4e9ff" d="M10 19h4v4h-4v5H7v-6h3z"/><path fill="#686080" d="M20 28h4v4h-4v3H10v-3h10z"/></svg>
 <svg class="wordmark" aria-hidden="true" id="brand-art" viewBox="0 0 63 7"></svg>
@@ -484,7 +587,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </div>
 </div></header>
 <div id="mock-timer-bar" hidden><div id="mock-timer" role="timer" aria-live="off" aria-label="Exam time remaining"></div></div>
-<div id="award-toast" role="status" aria-live="polite" hidden></div>
+<div id="prep-warning" hidden role="status">Device storage unavailable. Keep this page open to retain your session.</div><div id="award-toast" role="status" aria-live="polite" hidden></div>
 <main id="home" class="wrap" hidden>
   <div id="shuttle-lane" aria-hidden="true">
     <div id="shuttle-sky"></div>
@@ -501,7 +604,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <p>Practice antibiotic selection and clinical decisions, one lecture at a time.</p>
       <div class="welcome-actions">
         <a class="play-link" id="featured-lecture"></a>
-        <a class="directory-shortcut" href="#hangar">Crew</a>
+        <a class="directory-shortcut" href="#prep">Exam prep</a><a class="directory-shortcut" href="#hangar">Crew</a>
         <a class="directory-shortcut" href="#championship">Championship</a>
       </div>
     </div>
@@ -594,7 +697,29 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <figcaption><span>Stars Thera</span><button type="button" id="story-replay">Replay intro</button><button type="button" id="arrival-control" aria-controls="arrival-view">Replay arrival</button></figcaption>
     </figure>
   </section>
-    <figure id="rescue-hospital" aria-label="Asgard hospital recovery">
+    <section class="da deck" id="prep-hub" aria-labelledby="prep-title">
+<div class="orbit"><svg class="orbit-art" aria-hidden="true" viewBox="0 0 460 185" preserveAspectRatio="xMaxYMid slice">
+<defs><radialGradient id="daHalo"><stop stop-color="#a974ff" stop-opacity=".65"/><stop offset="1" stop-color="#8d57ff" stop-opacity="0"/></radialGradient><linearGradient id="daGlobe" x2=".7" y2="1"><stop stop-color="#b1efff"/><stop offset=".36" stop-color="#8976f6"/><stop offset=".77" stop-color="#6042c3"/><stop offset="1" stop-color="#282755"/></linearGradient><clipPath id="daCut"><circle r="64"/></clipPath></defs>
+<circle cx="335" cy="90" r="154" fill="url(#daHalo)"/><g fill="#e3e4ff"><circle cx="20" cy="0" r="0.6"/><circle cx="193" cy="23" r="1"/><circle cx="366" cy="92" r="1.4"/><circle cx="99" cy="24" r="0.7"/><circle cx="272" cy="2" r="0.6"/><circle cx="445" cy="26" r="1"/><circle cx="178" cy="96" r="1.4"/><circle cx="351" cy="29" r="0.7"/><circle cx="84" cy="8" r="0.6"/><circle cx="257" cy="33" r="1"/><circle cx="430" cy="104" r="1.4"/><circle cx="163" cy="38" r="0.7"/><circle cx="336" cy="18" r="0.6"/><circle cx="69" cy="44" r="1"/><circle cx="242" cy="116" r="1.4"/><circle cx="415" cy="51" r="0.7"/><circle cx="148" cy="32" r="0.6"/><circle cx="321" cy="59" r="1"/><circle cx="54" cy="132" r="1.4"/><circle cx="227" cy="68" r="0.7"/><circle cx="400" cy="50" r="0.6"/><circle cx="133" cy="78" r="1"/><circle cx="306" cy="152" r="1.4"/><circle cx="39" cy="89" r="0.7"/><circle cx="212" cy="72" r="0.6"/><circle cx="385" cy="101" r="1"/><circle cx="118" cy="176" r="1.4"/><circle cx="291" cy="114" r="0.7"/><circle cx="24" cy="98" r="0.6"/><circle cx="197" cy="128" r="1"/><circle cx="370" cy="21" r="1.4"/><circle cx="103" cy="143" r="0.7"/><circle cx="276" cy="128" r="0.6"/><circle cx="449" cy="159" r="1"/><circle cx="182" cy="53" r="1.4"/><circle cx="355" cy="176" r="0.7"/><circle cx="88" cy="162" r="0.6"/><circle cx="261" cy="11" r="1"/><circle cx="434" cy="89" r="1.4"/><circle cx="167" cy="30" r="0.7"/><circle cx="340" cy="17" r="0.6"/><circle cx="73" cy="50" r="1"/><circle cx="246" cy="129" r="1.4"/><circle cx="419" cy="71" r="0.7"/><circle cx="152" cy="59" r="0.6"/><circle cx="325" cy="93" r="1"/><circle cx="58" cy="173" r="1.4"/><circle cx="231" cy="116" r="0.7"/><circle cx="404" cy="105" r="0.6"/><circle cx="137" cy="140" r="1"/><circle cx="310" cy="38" r="1.4"/><circle cx="43" cy="165" r="0.7"/><circle cx="216" cy="155" r="0.6"/><circle cx="389" cy="8" r="1"/><circle cx="122" cy="90" r="1.4"/><circle cx="295" cy="35" r="0.7"/><circle cx="28" cy="26" r="0.6"/><circle cx="201" cy="63" r="1"/><circle cx="374" cy="146" r="1.4"/><circle cx="107" cy="92" r="0.7"/><circle cx="280" cy="84" r="0.6"/><circle cx="453" cy="122" r="1"/><circle cx="186" cy="23" r="1.4"/><circle cx="359" cy="153" r="0.7"/></g>
+<path class="star" fill="#a7f7ff" d="M196 20l2 9 7 2-7 1-2 9-2-9-7-1 7-2zm222 91 1 6 6 1-6 1-1 6-1-6-6-1 6-1zM135 136l2 7 7 2-7 1-2 8-1-8-8-1 8-2z"/>
+<g transform="translate(332 89) rotate(-23)"><ellipse rx="115" ry="22" fill="none" stroke="#cba9ff" stroke-width="7"/><circle r="64" fill="url(#daGlobe)"/><g clip-path="url(#daCut)"><path d="M-64-48h116v6H0v8h-68M-73-30h99v6h-99m94 0h59v10H21M-70 4h77v7h-80m124 20h-72v7h35v6h47" fill="#ceceff" opacity=".35"/><path d="M0-67a60 60 0 0 1-40 111A65 65 0 1 0 0-67" fill="#1a154e" opacity=".32"/></g><path d="M-115 0a115 22 0 0 0 230 0" fill="none" stroke="#f5c9fe" stroke-width="7"/><path d="M-124 0a124 29 0 0 0 248 0" fill="none" stroke="#ae96ff" stroke-width="1.5"/></g>
+<g class="ship"><g transform="translate(193 110) rotate(-26)" shape-rendering="crispEdges"><path fill="#92fbff" d="M-79 1H0v5h-79zm34-8H0v4h-45z"/><path fill="#151538" d="M-13-13h17v-14h12l16 15h18l17 12-16 12H32L16 27H4V12h-17z"/><path fill="#9c85ff" d="M7-23h7L27-10H7zm0 46h7l13-13H7z"/><path fill="#e9ebff" d="M-8-8h57l12 8-12 8H-8z"/><path fill="#5b56b0" d="M-8 4h62l-6 4H-8z"/><path fill="#28608c" d="M33-6h10l6 6H33z"/><path fill="#a8ffff" d="M34-5h7l3 3H34z"/><path fill="#7441d9" d="M12-6h4v4h4v4h-4v4h-4V2H8v-4h4z"/><path fill="#ccfa98" d="M-18-6h8V7h-8z"/></g></g></svg>
+<div class="stack"><h2 id="prep-title" tabindex="-1">Exam Prep Center</h2><p id="da-status">84 questions · 90 minutes</p><div class="row"><a class="link go" href="#mock" id="da-launch">Mock exam →</a><a class="link" href="#prep/history">History</a></div></div></div>
+<nav class="lanes" aria-label="Exam preparation"><a class="lane" href="#prep/quick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--hit)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg><b>Quick practice</b><small id="da-nav0">5, 10 or 20 questions</small></a><a class="lane" href="#prep/topics"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--cool)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 20V5m0 15h18M7 15l4-5 4 3 6-9m-6 0h6v6"/></svg><b>My weaknesses</b><small id="da-nav1">Review by topic</small></a><a class="lane" href="#prep/review"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--miss)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6m3-3v6l3 2"/></svg><b>Review mistakes</b><small id="da-nav2">Missed & saved</small></a><a class="lane" href="#directory"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#c3b0ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><b>All lectures</b><small id="da-nav3">21 topics</small></a></nav><nav class="plusgrid" aria-label="Explore practice modes">
+<a href="#prep/map"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none"><path d="M6 30Q12 5 34 11T41 31Q8 47 6 30Z" stroke="#7ca8ff" stroke-dasharray="3 3"/><circle cx="24" cy="24" r="12" fill="#8a76fa"/><path d="M14 18Q35 16 30 34Q43 26 31 15Q22 7 14 18" fill="#c7bbff"/><ellipse cx="24" cy="25" rx="21" ry="5" transform="rotate(-26 24 25)" stroke="#a5ecff" stroke-width="2.4"/><circle fill="#dbff91" cx="37" cy="8" r="3"/></svg><span><b>Learning map</b><small id="world-counter">21 planets</small></span></a>
+<a href="#prep/whatif"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#d6baff" stroke-width="3" stroke-linejoin="round"><path d="M24 39V28q0-7-7-7t-7-8v-2m14 16q0-6 7-6t7-8v-2M4 14l6-7 6 7m16 0 6-7 6 7"/><path d="M19 34h10v9H19z" fill="#af77ff"/><path d="M24 2v11M19 8h10" stroke="#ffce89"/></svg><span><b>What if?</b><small>Clinical events</small></span></a>
+<a href="#prep/duel"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-linejoin="round"><g stroke="#a7f4fb" stroke-width="2"><rect x="2" y="13" width="18" height="21" rx="7" fill="#3872aa"/><path d="M5 21h12v6H5z" fill="#192441"/></g><g stroke="#dbffd0" stroke-width="2"><rect x="28" y="13" width="18" height="21" rx="7" fill="#56978d"/><path d="M31 21h12v6H31z" fill="#192441"/></g><path d="M26 4 17 25h6l-2 17 10-23h-6z" fill="#ffdb82"/></svg><span><b>Challenge a friend</b><small>Same round</small></span></a>
+</nav>
+<div class="soundline"><button type="button" id="da-focus">Focus mode</button><label>Game volume <input id="da-volume" type="range" min="5" max="100" step="5" value="80"><output id="da-level" for="da-volume">80%</output></label><label><input id="da-ambient" type="checkbox" checked> Background audio</label><a href="#championship">Championship ↗</a></div><details class="options"><summary>Sound, motion &amp; touch</summary><div class="row">
+<label>Background level <input id="da-music" type="range" min="0" max="100" step="5" value="60"></label>
+<label>Effects level <input id="da-fx" type="range" min="0" max="100" step="5" value="80"></label>
+<label><input type="checkbox" id="da-stereo" checked> Stereo cues</label>
+<label><input type="checkbox" id="da-haptic"> Haptics</label>
+<label><input type="checkbox" id="da-motion"> Reduce motion</label>
+<button type="button" id="da-demo">Test sound</button></div>
+<small id="da-device">Focus hides the arena, pauses background audio and removes animation. Exam timers keep running.</small></details>
+</section>
+<figure id="rescue-hospital" aria-label="Asgard hospital recovery">
     <svg viewBox="0 0 480 124" role="img" aria-label="Asgard hospital at night">
       <rect width="480" height="124" fill="#141c33"/>
       <path fill="#afa7c6" d="M22 15h2v2h-2zm62 14h3v2h-3zm34-22h2v2h-2zm259 16h2v2h-2zm73-13h3v3h-3z"/>
@@ -681,7 +806,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     </section>
     <a class="next-link" id="crew-mission">Continue training</a> <a class="play-link" id="try-pilot">Try Case 1</a> <a class="play-link" id="try-cannon-demo" href="#demo/aegis-cannon">Play the Cannon Demo</a>
   </section>
-  <div class="library-heading"><h2>Hospital directory</h2><span class="library-meta" id="library-summary"></span></div>
+  <div class="library-heading" id="course-directory" tabindex="-1"><h2>Hospital directory</h2><span class="library-meta" id="library-summary"></span></div>
   <nav class="filters" aria-label="Filter lectures" id="filters"></nav>
   <div id="library"></div>
   <section class="profile-tools" aria-label="Player progress">
@@ -692,7 +817,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       </label>
     </div>
     <div class="profile-actions">
-      <button id="review-start" aria-describedby="empty-mistakes" type="button">Review My Mistakes</button>
+      <button id="review-start" aria-describedby="empty-mistakes" type="button">Review lecture mistakes</button>
       <button id="badges-button" type="button" aria-expanded="false" aria-controls="badges-panel">Achievements</button>
       <button id="backup-button" type="button" aria-expanded="false" aria-controls="backup-panel">Backup</button>
     </div>
@@ -710,14 +835,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     </section>
   </section>
 
-  <section id="mock-card" class="profile-tools" aria-labelledby="mock-card-title">
-    <h2 id="mock-card-title">Mock Exam</h2><p id="mock-progress">84 questions · Infectious diseases</p>
-    <div class="mock-links"><a class="play-link" id="mock-active-link" href="#mock/active">Active</a>
-    <a class="next-link" id="mock-classic-link" href="#mock/classic">Classic</a></div>
-    <p>You have 90 minutes in either mode. The clock starts when you enter and keeps running if you leave.</p>
-  </section>
-  <footer class="creator-footer">
-    <p>build by <strong>Meshari Sufyani</strong></p>
+  <div class="da row"><a class="link" href="#prep">↑ Exam Prep Center</a></div>
+<footer class="creator-footer">
+    <p>Built by <strong>Meshari Sufyani</strong></p>
     <div class="creator-profiles">
       <a class="creator-profile" data-profile="linkedin" href="https://www.linkedin.com/in/meshari-sufyani-257911351/" target="_blank" rel="noopener noreferrer" aria-label="Meshari Sufyani on LinkedIn (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 1h3v3H1zm0 5h3v9H1zm5 0h3v1c1-2 6-3 6 3v5h-3v-5c0-2-3-2-3 0v5H6z"/></svg>LinkedIn</a>
       <span class="creator-divider" aria-hidden="true"></span>
@@ -725,13 +845,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     </div>
   </footer>
 </main>
-<main class="wrap" id="mock-view" hidden>
-  <a class="back" href="#mock">‹ Back to Mock Exam</a>
-  <section class="profile-tools"><h2 id="mock-heading" tabindex="-1"></h2>
-  <form id="mock-form" hidden><p id="mock-number"></p><fieldset><legend id="mock-stem"></legend><div id="mock-options"></div></fieldset>
-  <button class="play-link" id="mock-submit" type="submit"></button></form>
-  <section id="mock-report" hidden><h3 id="mock-grade"></h3><button class="next-link" id="mock-restart" type="button">Start a new attempt</button><h3>Review answers</h3><div id="mock-review-list"></div></section>
-  </section></main>
+<main class="wrap da" id="prep-view" hidden></main>
 <main id="lecture-menu" class="wrap" hidden>
   <a class="back" href="#home">‹ Lecture library</a>
   <section class="lecture-intro"><p class="eyebrow" id="lecture-week"></p><h2 id="menu-title"></h2><p id="menu-summary"></p><div class="lecture-review-actions" id="lecture-review-pdf" hidden><a class="play-link" target="_blank" rel="noopener" aria-label="Quick Review (PDF, opens in a new tab)">Quick Review (PDF)</a><a class="next-link" download>Download PDF</a></div></section>
@@ -752,7 +866,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div class="answer-rack">
 <div class="rack-head"><h2 id="rack-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 5h12v2h5v4h-6v2H8l-2 5H2l2-7H1V7h1zM4 2h6v2H4z"/></svg><span id="rack-text"></span></h2><small>Choose 1 of 3</small></div>
 <div class="choices" id="choices" role="group" aria-labelledby="rack-title" aria-describedby="question"></div>
-<div class="actions" id="actions"><span class="status" id="status" role="status">Awaiting selection</span><button class="confirm" id="confirm" disabled><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M1 7h3V5h3V3h3V1h5v5h-2v3h-2v3H8v3H6v-4H4V9H1zM2 12h2v2H2zm-2 2h2v2H0z"/></svg><span id="confirm-label">Fire!</span></button></div>
+<div class="da" id="prep-flagbar" hidden></div><div class="actions" id="actions"><span class="status" id="status" role="status">Awaiting selection</span><button class="confirm" id="confirm" disabled><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M1 7h3V5h3V3h3V1h5v5h-2v3h-2v3H8v3H6v-4H4V9H1zM2 12h2v2H2zm-2 2h2v2H0z"/></svg><span id="confirm-label">Fire!</span></button></div>
 </div>
 <section class="stage" id="stage" aria-label="Battle arena">
 <button class="sound-toggle" id="arena-sound" type="button" aria-label="Sound on" aria-pressed="true">
@@ -1099,7 +1213,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 </div>
 <section id="mock-verdict" class="profile-tools" hidden><h3 id="mock-verdict-title" tabindex="-1"></h3><strong id="mock-verdict-answer"></strong><p id="mock-verdict-why"></p><button type="button" class="next-link" id="mock-continue">Next question</button></section>
-<section class="feedback" id="feedback" tabindex="-1" hidden aria-labelledby="result-title"><div class="verdict" id="verdict"></div><div id="guest-team-note" hidden><span id="guest-team-message"></span><a class="next-link" href="#championship">Choose a team</a></div><div id="crew-reward" role="status" hidden><span id="crew-arrival-pair" aria-hidden="true"></span><strong id="crew-reward-title"></strong><br><span id="crew-reward-names"></span> <a href="#hangar">Visit crew hangar</a></div><h2 id="result-title"></h2><p class="completion-note" id="lecture-completion" hidden></p><p id="chosen-why"></p><span class="source" id="chosen-source"></span><div class="lecture-review-actions" id="feedback-review-pdf" hidden><a class="next-link" target="_blank" rel="noopener" aria-label="Quick Review (PDF, opens in a new tab)">Quick Review (PDF)</a></div><h3>Other choices</h3><div id="other-choices"></div></section>
+<section class="feedback" id="feedback" tabindex="-1" hidden aria-labelledby="result-title"><div class="verdict" id="verdict"></div><div id="guest-team-note" hidden><span id="guest-team-message"></span><a class="next-link" href="#championship">Choose a team</a></div><div id="crew-reward" role="status" hidden><span id="crew-arrival-pair" aria-hidden="true"></span><strong id="crew-reward-title"></strong><br><span id="crew-reward-names"></span> <a href="#hangar">Visit crew hangar</a></div><h2 id="result-title"></h2><p class="completion-note" id="lecture-completion" hidden></p><div class="da" id="prep-clue"></div><p id="chosen-why"></p><span class="source" id="chosen-source"></span><div class="lecture-review-actions" id="feedback-review-pdf" hidden><a class="next-link" target="_blank" rel="noopener" aria-label="Quick Review (PDF, opens in a new tab)">Quick Review (PDF)</a></div><h3>Other choices</h3><div id="other-choices"></div></section>
 <nav class="feedback-nav" id="feedback-nav" aria-label="Round actions"><button class="next-link" id="next" type="button">Next target</button><button class="retry" id="retry" type="button">Try Again</button><a href="#library" id="leave-round">Back to lectures</a></nav>
 <footer class="foot"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 3h4q2 0 3 2 1-2 3-2h4v10h-4q-2 0-3 1-1-1-3-1H1zM8 5v9"/></svg><span id="source-note"></span></footer>
 </main>
@@ -11983,7 +12097,48 @@ let roundToken = 0;
 let selectedId = null;
 let phase = "choosing";
 const choicesBox = byId("choices"), stage = byId("stage"), bolt = byId("bolt");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const deviceMotion=matchMedia("(prefers-reduced-motion: reduce)");
+let studyFocus=readPreference("study-focus")==="yes";
+const less=byId("da-motion"),haptic=byId("da-haptic"),stereo=byId("da-stereo");
+const motionUpdates=[];
+const reducedMotion={get matches(){return deviceMotion.matches||studyFocus||less.checked},addEventListener(type,cb){motionUpdates.push(cb);if(deviceMotion.addEventListener)deviceMotion.addEventListener(type,cb);else deviceMotion.addListener(cb)}};
+function refreshedMotion(){for(const fn of motionUpdates)fn(reducedMotion)}
+for(const [x,k,initial] of [[less,"less-motion",false],[haptic,"touch-cues",true],[stereo,"stereo-cues",true]]){
+  x.checked=(readPreference(k)??(initial?"on":"off"))==="on";
+  x.addEventListener("change",()=>{savePreference(k,x.checked?"on":"off");if(x===less){document.body.classList.toggle("da-less",x.checked);refreshedMotion()}})
+}
+document.body.classList.toggle("da-less",less.checked);
+if(!navigator.vibrate){haptic.checked=false;haptic.disabled=true;haptic.title="Haptics unavailable";byId("da-device").textContent+=" Haptics are unavailable in this browser."}
+function focusStyle(){
+ document.body.classList.toggle("da-focus",studyFocus);
+ for(const id of ["da-focus","da-focus-sub"]){
+   const b=byId(id);if(!b)continue;
+   b.textContent=studyFocus?"Focus on":"Focus mode";b.setAttribute("aria-pressed",String(studyFocus));b.onclick=()=>{studyFocus=!studyFocus;savePreference("study-focus",studyFocus?"yes":"no");focusStyle();refreshedMotion();syncAtmosphere()}
+ }
+}
+focusStyle();
+let fxBus,musicBus;
+function mixLevel(id,initial){
+ const slider=byId(id),raw=readPreference(id);slider.value=String(raw===null?initial:Math.max(0,Math.min(100,Number(raw)||0)));
+ slider.addEventListener("input",()=>{
+   savePreference(id,slider.value);
+   const bus=id==="da-fx"?fxBus:musicBus;
+   if(bus)bus.gain.setTargetAtTime(Number(slider.value)/100,audioContext.currentTime,.02)
+ });
+ return slider
+}
+const effectsLevel=mixLevel("da-fx",80),bgLevel=mixLevel("da-music",60);
+function signal(cue,side=0){
+ if(!soundEnabled||document.hidden||pageAway||audioContext?.state!=="running"||studyFocus)return;
+ const phrase={alert:[659,440,659],win:[392,494,587,784,988],pick:[494],test:[392,494,587,784],chain:[587,740,880]}[cue];
+ phrase.forEach((f,i)=>tone("sine",f,f,.17,audioContext.currentTime+.01+i*.108,.145,{pan:side||(-.67+(i*1.34)/Math.max(1,phrase.length-1)),attack:.012}))
+}
+byId("da-demo").onclick=async()=>{
+ if(!soundEnabled||studyFocus||+effectsLevel.value===0){byId("da-device").textContent="Enable sound, raise Effects and turn off Focus to test stereo.";return}
+ audioActivated=true;await unlockSound();signal("test");byId("da-device").textContent=audioContext?.state==="running"?"Test played · "+(stereo.checked&&audioContext.createStereoPanner?"Left to right":"Centered"):"Audio isn’t available in this browser."
+};
+
+
 
 /* ==========================================================================
    Crew / characters and unlocks
@@ -12297,6 +12452,19 @@ const arenaSoundButton = byId("arena-sound");
 let audioActivated = false, pageAway = false;
 let soundEnabled = readPreference("sound") !== "off";
 let audioContext, masterGain, shatterRoom, impactNoise;
+const prepVolume=byId("da-volume"),prepAmbient=byId("da-ambient");
+let prepLevel=Math.min(100,Math.max(5,Number(readPreference("prep-volume"))||80));
+prepVolume.value=String(prepLevel);
+byId("da-level").textContent=prepLevel+"%";
+prepAmbient.checked=readPreference("prep-ambient")!=="off";
+prepVolume.addEventListener("input",()=>{
+  prepLevel=Number(prepVolume.value);byId("da-level").textContent=prepLevel+"%";
+  savePreference("prep-volume",String(prepLevel));updateSoundButton();
+});
+prepVolume.addEventListener("change",()=>pressSound("tick"));
+prepAmbient.addEventListener("change",()=>{
+  savePreference("prep-ambient",prepAmbient.checked?"on":"off");syncAtmosphere();
+});
 let openingChimePlayed = false;
 const maxVoices = 6;
 const voices = new Set();
@@ -12312,7 +12480,7 @@ function updateSoundButton() {
   if (masterGain) {
     const now = audioContext.currentTime;
     masterGain.gain.cancelScheduledValues(now);
-    masterGain.gain.setValueAtTime(soundEnabled && !pageAway && !document.hidden ? .20 : 0,now);
+    masterGain.gain.setValueAtTime(soundEnabled && !pageAway && !document.hidden ? prepLevel/400 : 0,now);
   }
 }
 
@@ -12335,7 +12503,9 @@ function unlockSound() {
     if (!audioContext) {
       audioContext = new Audio();
       masterGain = audioContext.createGain();
-      masterGain.gain.value = .20;
+      masterGain.gain.value = prepLevel/400;
+      fxBus=audioContext.createGain();fxBus.gain.value=Number(effectsLevel.value)/100;fxBus.connect(masterGain);
+      musicBus=audioContext.createGain();musicBus.gain.value=Number(bgLevel.value)/100;musicBus.connect(masterGain);
       const limiter = audioContext.createDynamicsCompressor();
       limiter.threshold.value = -15;
       limiter.knee.value = 14;
@@ -12347,7 +12517,7 @@ function unlockSound() {
       shatterRoom.buffer = noiseBuffer(.25,2,true);
       const reflection = audioContext.createGain();
       reflection.gain.value = .23;
-      shatterRoom.connect(reflection).connect(masterGain);
+      shatterRoom.connect(reflection).connect(fxBus);
       impactNoise = noiseBuffer(.48,1);
       audioContext.onstatechange = () => {
         updateSoundButton();
@@ -12369,9 +12539,12 @@ function reserveVoice(start,end) {
   voices.add(voice);
   return voice;
 }
-function startVoice(voice, source, envelope, nodes, wet = false) {
+function startVoice(voice, source, envelope, nodes, wet = false, pan = 0) {
   voice.source = source;
-  envelope.connect(masterGain);
+  if(pan && stereo.checked && audioContext.createStereoPanner){
+    const pos=audioContext.createStereoPanner();pos.pan.value=pan;
+    envelope.connect(pos).connect(fxBus);nodes.push(pos)
+  }else envelope.connect(fxBus);
   if (wet) envelope.connect(shatterRoom);
   source.onended = () => {
     source.disconnect();
@@ -12387,7 +12560,7 @@ function shapeGain(gain, start, duration, level, attack = .008) {
   gain.exponentialRampToValueAtTime(level,start + Math.min(duration * .45,attack));
   gain.exponentialRampToValueAtTime(.001,start + duration);
 }
-function tone(type, from, to, duration, start, level, {wet = false,wobble = 0,attack = .008} = {}) {
+function tone(type, from, to, duration, start, level, {wet = false,wobble = 0,attack = .008,pan=0} = {}) {
   const voice = reserveVoice(start,start + duration);
   if (!voice) return;
   const oscillator = audioContext.createOscillator();
@@ -12401,7 +12574,7 @@ function tone(type, from, to, duration, start, level, {wet = false,wobble = 0,at
   }
   shapeGain(envelope.gain,start,duration,level,attack);
   oscillator.connect(envelope);
-  startVoice(voice,oscillator,envelope,[envelope],wet);
+  startVoice(voice,oscillator,envelope,[envelope],wet,pan);
 }
 function noise(from, to, q, duration, start, level, {wet = false,attack = .008} = {}) {
   const voice = reserveVoice(start,start + duration);
@@ -12427,6 +12600,7 @@ function melody(notes, root, start, step, level, duration = .14) {
 }
 
 function playSound(cue, value = 0, direction = 1) {
+  if(studyFocus)return;
   if (!soundEnabled || pageAway || document.hidden || audioContext?.state !== "running") return;
   const now = audioContext.currentTime + .004;
   switch (cue) {
@@ -12765,18 +12939,18 @@ function stopAtmosphere() {
   }
 }
 function syncAtmosphere() {
-  if (mockMode==="classic" || (mockMode && byId("game").hidden) || !soundEnabled || !audioContext || audioContext.state !== "running" ||
+  if (studyFocus || !prepAmbient.checked || prep.quiet() || mockMode==="classic" || (mockMode && byId("game").hidden) || !soundEnabled || !audioContext || audioContext.state !== "running" ||
       pageAway || document.hidden || byId("story").open) {
     stopAtmosphere();
     return;
   }
-  const tense = !byId("game").hidden && arenaStreak() >= 3;
+  const tense = !byId("game").hidden && (arenaStreak() >= 3 || (mockMode==="active" && mockAnswers.length>=70));
   const scene = !byId("game").hidden ? (tense && (phase === "review" || phase === "choosing") ? "tension" :
     phase === "choosing" ? "arena" : null) :
     !byId("home").hidden ? "hangar" : byId("lecture-cleared").hidden ? "menu" : null;
   const roomSound = (scene === "arena" || scene === "tension") && lecture
     ? roomEquipment[hospitalRooms[lecture.id]?.[1]] : null;
-  const sceneKey = roomSound ? scene + "/" + roomSound : scene;
+  const sceneKey = (roomSound ? scene + "/" + roomSound : scene)+(tense&&arenaStreak()>=5?"/high":"");
   if (atmosphereSource && atmosphereScene === sceneKey) return;
   stopAtmosphere();
   if (!scene) return;
@@ -12792,7 +12966,8 @@ function syncAtmosphere() {
   const bed = scene === "hangar" ? orbitBuffer : scene === "menu" ? menuBuffer : scene === "tension" ? tensionBuffer : atmosphereBuffer;
   source.buffer = roomAtmosphere(audioContext,bed,roomSound);
   source.loop = true;
-  source.connect(gain).connect(masterGain);
+  if(scene==="tension")source.playbackRate.value=arenaStreak()>=5?1.08:1.03;
+  source.connect(gain).connect(musicBus);
   gain.gain.setValueAtTime(.001,now);
   gain.gain.setTargetAtTime(scene === "hangar" ? .9 : scene === "menu" ? .55 : .48,now,scene === "menu" ? .10 : .24);
   slot.source = source;
@@ -12871,7 +13046,7 @@ for (const button of [soundButton,arenaSoundButton]) {
 }
 document.addEventListener("click",event => {
   const button = event.target.closest("button,a[href]");
-  if (button && !button.matches(".blaster,#confirm,#retry,.sound-toggle,#next,#play-extra")) pressSound("tick");
+  if (button && !button.closest("#prep-view") && !button.matches(".blaster,#confirm,#retry,.sound-toggle,#next,#play-extra")) pressSound("tick");
 });
 updateSoundButton();
 
@@ -13169,6 +13344,9 @@ const spaceSectors = {
   "hospital-and-ventilator-associated-pneumonia":["eclipse","#e2bb85"]
 };
 function drawSector(item, targetIndex) {
+  const hue=(202+Math.max(0,lectures.indexOf(item))*31)%360;
+  byId("game").style.setProperty("--sector-color","hsl("+hue+" 67% 72%)");
+  byId("game").style.setProperty("--sector-glow","hsl("+hue+" 63% 57% / .18)");
   const moonVisible = targetIndex % 2 === 0;
   const planet = byId("window-sky-body");
   planet.setAttribute("href",moonVisible ? "#window-moon" : "#window-ring-planet");
@@ -13505,7 +13683,7 @@ function crewImpact(point, token) {
 // point during hitstop; the normal animation token still handles navigation.
 const juice = {
   vibrate(pattern) {
-    if (!soundEnabled) return;
+    if (!haptic.checked || studyFocus || document.hidden) return;
     try { navigator.vibrate?.(pattern); } catch { /* Optional device feedback. */ }
   },
   shake() {
@@ -13578,7 +13756,7 @@ function stopIdle() {
   if (creatureEyes) creatureEyes.style.transform = "";
 }
 function updateIdle() {
-  if (inMeeting() || document.hidden || !arenaVisible || !currentCase || reducedMotion.matches) {
+  if (studyFocus || inMeeting() || document.hidden || !arenaVisible || !currentCase || reducedMotion.matches) {
     if (idleFrame || dust.length) stopIdle();
     return;
   }
@@ -13704,7 +13882,7 @@ function createBlaster(choice,index) {
     }
     svgNode("circle",{class:"muzzle",cx:heavy?258:[239,243,242][index],cy:heavy?57:[62,65,61][index],r:1,opacity:0},gun);
   }
-  if(decision || mockMode) {
+  if(decision || mockMode || studyFocus) {
     button.append(textNode("span",choice.name,"choice-name"));
   } else {
     const names=choice.name.split("/");
@@ -13742,12 +13920,13 @@ function selectChoice(id) {
   selectedId=id;
   const buttons = [...choicesBox.children];
   const index = buttons.findIndex(button => button.dataset.choice === id);
-  if (!inMeeting()) equipPilot(buttons[index]);
+  if (!studyFocus&&!inMeeting()) equipPilot(buttons[index]);
+  signal("pick",(index-1)*.7);
   trackEyes(-2.3 + index * .38, index * .55);
   animateChoice(buttons[index]);
   pressSound(inMeeting() ? "tick" : firstChoice ? "select" : "swap",index);
   if (inMeeting()) byId("meeting-minutes").textContent = "Proposal selected · ready to submit";
-  if (firstChoice && !inMeeting()) {
+  if (firstChoice && !inMeeting() && !studyFocus) {
     pressSound("step");
     moveIntoPosition(true);
     const token = roundToken;
@@ -13890,7 +14069,7 @@ function showPatientSpeech(message,duration) {
 let introductionShown = false;
 let arenaInView = false;
 function maybeIntroducePatient() {
-  if (inMeeting() || introductionShown || !arenaInView || document.hidden || byId("game").hidden ||
+  if (studyFocus || inMeeting() || introductionShown || !arenaInView || document.hidden || byId("game").hidden ||
       phase !== "choosing" || missionTransition) return;
   introductionShown = true;
   showPatientSpeech("Help, please.",3000);
@@ -14084,7 +14263,7 @@ function tickThinking() {
 }
 function startThinking() {
   stopThinking();
-  if (mockMode || inCannonDemo()) return;
+  if (studyFocus || mockMode || inCannonDemo()) return;
   shownSecond = 0;
   remaining = thinkingWindow;
   deadline = performance.now()+remaining;
@@ -14195,6 +14374,7 @@ function showFeedback(played,choice,isBest,completed,resultMessage,newChampionsh
   if (guestNote.hidden) feedback.removeAttribute("aria-describedby");
   else feedback.setAttribute("aria-describedby","guest-team-message");
   byId("result-title").textContent="You chose "+choice.name+".";
+  prep.lectureFeedback(played.round,isBest);
   byId("chosen-why").textContent=choice.explanation;
   byId("chosen-source").textContent=(choice.pageSource || played.lecture.title)+" · "+pagesLabel(choice.pages);
   setLectureReviewLinks("feedback-review-pdf",inCannonDemo() ? null : played.lecture.id);
@@ -14213,7 +14393,7 @@ function showFeedback(played,choice,isBest,completed,resultMessage,newChampionsh
   feedback.hidden=false;
   feedback.focus({preventScroll:true});
   feedback.scrollIntoView({block:"start",behavior:"auto"});
-  if (guest && isBest && navigator.onLine && !offeredTeamThisVisit && typeof teamInvite.showModal === "function") {
+  if (!studyFocus && guest && isBest && navigator.onLine && !offeredTeamThisVisit && typeof teamInvite.showModal === "function") {
     offeredTeamThisVisit = true;
     byId("team-invite-detail").textContent = message.textContent;
     teamInvite.hidden = false;
@@ -14282,7 +14462,7 @@ async function confirmAnswer() {
   const heavy = isCarbapenem(choice.name);
   const previousStreak = arenaStreak();
   const mockIndex = mockMode ? currentCase.number-1 : -1;
-  if(mockMode && !saveMockChoice(mockIndex,choice.id)) {route();return;}
+  if(mockMode && !prep.saveActive(mockIndex,choice.id)) {route();return;}
   const weeklyResult = demo || mockMode ? "" : weeklyHunt.record(played.round.id,isBest);
   const championshipResult = !demo && !mockMode && championshipConfigured && championshipPlayer ?
     recordChampionshipAnswer(played.round.id,isBest) : "";
@@ -14290,7 +14470,7 @@ async function confirmAnswer() {
   for (const button of choicesBox.children) button.disabled = true;
   byId("status").textContent = (inMeeting() ? "Submitting " : "Firing ") + choice.name + "…";
   const stageBounds = stage.getBoundingClientRect();
-  if (stageBounds.top < 0 || stageBounds.bottom > innerHeight) {
+  if (!studyFocus && (stageBounds.top < 0 || stageBounds.bottom > innerHeight)) {
     stage.scrollIntoView({block:"nearest",behavior:"instant"});
   }
   const meeting = inMeeting();
@@ -14298,7 +14478,7 @@ async function confirmAnswer() {
     showCaseOrganisms();
     fighter.setAttribute("aria-label","Empiric coverage targets: "+creatureDescription());
   }
-  const impact = meeting ? null : await fireAtShield(isBest,heavy,token);
+  const impact = meeting || studyFocus ? null : await fireAtShield(isBest,heavy,token);
   if (token !== roundToken) return;
   if (championshipPlaying) {
     championshipStreak = isBest && championshipResult ? previousStreak+1 : 0;
@@ -14306,7 +14486,7 @@ async function confirmAnswer() {
   }
   if(mockMode) {
     juice.vibrate(isBest ? 22 : [13,38,13]);
-    await showCombatResult(impact,isBest,heavy,0,0,token);
+    if(!studyFocus)await showCombatResult(impact,isBest,heavy,0,0,token);
     if(token===roundToken) renderMockVerdict(mockItems[mockIndex],choice.id);
     return;
   }
@@ -14318,7 +14498,8 @@ async function confirmAnswer() {
   const crewUnlocked = !demo && isBest && creditCrewWin(played.round);
   juice.vibrate(isBest ? 22 : [13,38,13]);
   showStreakMilestone(streak,token);
-  if (meeting) await committeeVerdict(isBest,token);
+  if (studyFocus) { phase="review";byId("status").textContent="Answer submitted" }
+  else if (meeting) await committeeVerdict(isBest,token);
   else await showCombatResult(impact,isBest,heavy,streak,previousStreak,token);
   if (token === roundToken && currentCase === played.round) {
     showFeedback(played,choice,isBest,completed,[championshipResult,weeklyResult].filter(Boolean).join(" · "), Boolean(championshipResult));
@@ -14515,13 +14696,14 @@ const mistakeIds = () => Object.keys(profile.results).filter(id => profile.resul
 function starCount(rounds) {
   return rounds.filter(round => profile.results[round.id] & FIRST).length;
 }
-function recordAnswer(caseId,isBest) {
+function recordAnswer(caseId,isBest,rapid=false) {
   syncProfile();
   const previous = profile.results[caseId] || 0;
   let flags = previous;
   if (isBest) {
     flags |= SOLVED;
     if (!previous) flags |= FIRST;
+    if (rapid) flags &= ~MISTAKE;
     if (review && !review.attempted.includes(caseId)) {
       flags &= ~MISTAKE;
       review.cleared.push(caseId);
@@ -14538,6 +14720,7 @@ function recordAnswer(caseId,isBest) {
   profile.streak = isBest && !previous ? profile.streak + 1 : 0;
   updateAwards(true,isBest && !!(previous & MISTAKE),false);
   saveProfile();
+  if (rapid) return;
   renderMissionHud();
   if (profile.streak >= 2) {
     const combo = byId("combo");
@@ -14578,7 +14761,7 @@ function refreshProfile() {
   byId("player-name").value = profile.name;
   byId("saved-total").textContent = "Patients saved on this device: "+savedCount(allRounds);
   const count = mistakeIds().length;
-  byId("review-start").textContent = "Review My Mistakes ("+count+")";
+  byId("review-start").textContent = "Lecture mistakes ("+count+")";
   byId("review-start").disabled = !count;
   byId("empty-mistakes").hidden = !!count;
   if (count) byId("review-start").removeAttribute("aria-describedby");
@@ -14718,7 +14901,8 @@ function arenaStreak() {
   return championshipPlaying ? championshipStreak : profile.streak;
 }
 function showStreakMilestone(streak,token) {
-  if (streak !== 3 && streak !== 5) return;
+  if (studyFocus || (streak !== 3 && (streak<5 || streak%5))) return;
+  signal("chain");
   const badge = byId("streak-callout");
   badge.textContent = "STREAK ×" + streak;
   badge.classList.toggle("major",streak === 5);
@@ -14733,7 +14917,7 @@ function showStreakMilestone(streak,token) {
   },token).then(() => { if (token === roundToken) badge.hidden = true; });
 }
 function renderMissionHud() {
-  stage.classList.toggle("streak-active",arenaStreak() >= 3);
+  stage.classList.toggle("streak-active",arenaStreak() >= 3);stage.dataset.power=arenaStreak()>=5?"high":"normal";
   const rounds = missionRounds();
   if(mockMode){
     byId("target-progress").textContent="Question "+currentCase.number+" / "+mockItems.length;
@@ -14848,7 +15032,7 @@ async function advanceMission(destination, extra = false) {
   phase = "transition";
   stopAtmosphere();
   feedbackNav.hidden = true;
-  const state = {skipped:false,releaseBanner:null};
+  const state = {skipped:studyFocus,releaseBanner:null};
   missionTransition = state;
   const play = (duration, paint) => tween(state.skipped ? 0 : duration,paint);
   // Anchor the transition to the existing arena, below the page header.
@@ -14954,6 +15138,7 @@ function showLectureCleared(set, celebrate = false) {
   document.title = "Dose Arcade · "+heading;
   focusHeading(byId("cleared-title"));
   if (celebrate) {
+    prep.celebrate();signal("win");
     pressSound("cleared");
     screen.scrollIntoView({block:"nearest",behavior:"instant"});
     tween(600,t => {
@@ -15299,7 +15484,7 @@ function resetMeetingRoom() {
   stage.classList.toggle("meeting",meeting);
   stage.setAttribute("aria-label",meeting ? "Stewardship committee meeting" : "Battle arena");
   byId("scene-label").textContent = meeting ? "Stewardship committee" : "Battle arena";
-  byId("confirm-label").textContent = meeting ? "Submit decision" : "Fire!";
+  byId("confirm-label").textContent = studyFocus || meeting ? "Submit decision" : "Fire!";
   byId("meeting-room").hidden = !meeting;
   delete stage.dataset.decision;
   if (!meeting) return;
@@ -15333,6 +15518,7 @@ async function committeeVerdict(isBest,token) {
 }
 
 function renderRound(settled = true) {
+  prep.toggleMain();
   byId("crew-reward").hidden = true;
   stopAtmosphere();
   introductionShown = false;
@@ -15357,7 +15543,7 @@ function renderRound(settled = true) {
   byId("vignette").hidden=!currentCase.vignette;
   byId("vignette").textContent=currentCase.vignette;
   byId("question").textContent=currentCase.question;
-  byId("rack-text").textContent=inMeeting()?"Choose a proposal":currentCase.mode==="blaster"?"Select your blaster":"Select your answer";
+  byId("rack-text").textContent=studyFocus?"Select your answer":inMeeting()?"Choose a proposal":currentCase.mode==="blaster"?"Select your blaster":"Select your answer";
   byId("source-note").textContent="Lecture · "+lecture.title;
   choicesBox.replaceChildren(...currentCase.choices.map(createBlaster));
   byId("next").textContent = demo ? "Finish demo" : targetPosition().next ? (inMeeting() ? "Next agenda item" : "Next target") :
@@ -15986,125 +16172,814 @@ function mockRoundsFor(items) {
     choices:item.opts.map((name,n)=>({id:"ABC"[n], name}))
   }));
 }
-const lectureMockRounds = mockRoundsFor(lectureMockItems);
-const mixedMockRounds = mockRoundsFor(mixedMockItems);
-const mockSaveKey = "id-mock-v1";
-const mockDuration = 90 * 60 * 1000;
-const mockTimerBar = byId("mock-timer-bar");
-const mockTimer = byId("mock-timer");
-let mockMode = null;
-let mockAnswers = [];
-let mockDeadline = null;
-let mockClockTask;
-let mockClassicIndex = 0;
-let mockStored = true;
-function refreshMockAnswers() {
-  const raw = readPreference(mockSaveKey);
-  if(raw == null || !mockStored) return;
-  try {
-    const value = JSON.parse(raw);
-    // Older installations stored only the answers. Keep those responses when starting the timer.
-    const answers = Array.isArray(value) ? value : value?.answers;
-    if(Array.isArray(answers) && answers.length<=mockItems.length && answers.every(a=>["A","B","C"].includes(a))) {
-      mockAnswers=answers;
-      mockDeadline=Number.isSafeInteger(value.deadline) && value.deadline>0 ? value.deadline : null;
-      // Saved answers are positional, so an existing attempt keeps the order it started with.
-      const useLectures = value.order==="lectures" || (!answers.length && mockDeadline===null);
-      mockItems=useLectures ? lectureMockItems : mixedMockItems;
-    }
-  } catch {}
-}
-function persistMockAttempt() {
-  const order=mockItems===lectureMockItems ? "lectures" : "mixed";
-  mockStored=savePreference(mockSaveKey,JSON.stringify({answers:mockAnswers,deadline:mockDeadline,order}));
-}
-function mockTimeExpired() {
-  return mockDeadline !== null && Date.now()>=mockDeadline && mockAnswers.length<mockItems.length;
-}
-function mockFinished() {
-  return mockAnswers.length===mockItems.length || mockTimeExpired();
-}
-function syncMockTimer(fromRoute = false) {
-  clearTimeout(mockClockTask);
-  mockTimerBar.hidden=!mockMode || mockAnswers.length===mockItems.length || mockDeadline===null;
-  if(mockTimerBar.hidden) return;
-  const ms=mockDeadline-Date.now();
-  if(ms<=0){
-    mockTimerBar.hidden=true;
-    if(!fromRoute) route();
-    return;
-  }
-  const seconds=Math.ceil(ms/1000);
-  const clock=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60];
-  mockTimer.textContent="Time left "+clock.map(n=>String(n).padStart(2,"0")).join(":");
-  mockTimer.dataset.low=String(seconds<=300);
-  mockClockTask=setTimeout(syncMockTimer,ms-(seconds-1)*1000);
-}
-document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden && mockMode && !mockTimerBar.hidden) syncMockTimer();
-});
-function saveMockChoice(index,choice) {
-  const deadline=mockDeadline, items=mockItems;
-  refreshMockAnswers();
-  if(deadline!==mockDeadline || items!==mockItems ||
-      mockFinished() || index!==mockAnswers.length || !["A","B","C"].includes(choice)) return false;
-  mockAnswers.push(choice);
-  persistMockAttempt();
-  return true;
-}
-function mockScore() {
-  return mockAnswers.reduce((score,answer,i)=>score+Number(answer===mockItems[i].key),0);
-}
-function updateMockCard() {
-  const n=mockAnswers.length, total=mockItems.length;
-  const finished=mockFinished();
-  byId("mock-progress").textContent = finished ? (mockTimeExpired() ? "Time is up" : "Completed")+" · "+mockScore()+" / "+total :
-    mockDeadline!==null || n ? n+" / "+total+" answered · Resume in either mode" : total+" questions · Infectious diseases";
-  byId("mock-classic-link").textContent=finished?"View results":"Classic";
-  byId("mock-active-link").hidden=finished;
-}
-function showMockClassic() {
-  const i=mockAnswers.length,item=mockItems[i],form=byId("mock-form");
-  const finished=mockFinished();
-  form.hidden=finished;
-  byId("mock-report").hidden=!finished;
-  byId("mock-heading").textContent=finished?"Exam results":"Mock Exam · Classic";
-  if(finished){
-    const total=mockItems.length, score=mockScore();
-    byId("mock-grade").textContent=(i<total ? "Time is up · " : "")+score+" / "+total+" correct · "+Math.round(score/total*100)+"%"+(i<total ? " · "+(total-i)+" unanswered" : "");
-    const list=byId("mock-review-list");
-    list.replaceChildren();
-    mockItems.forEach((q,n)=>{
-      const chosen=mockAnswers[n],right=chosen===q.key;
-      const section=document.createElement("details");
-      section.append(textNode("summary","Q"+(n+1)+" · "+(right?"Correct":chosen?"Incorrect":"Unanswered")+" · "+q.topic),
-        textNode("p",q.q),textNode("p",chosen?"Your answer: "+q.opts["ABC".indexOf(chosen)]:"No answer submitted."));
-      if(!right) section.append(textNode("p","Correct answer: "+q.correct));
-      section.append(textNode("p",q.why));list.append(section);
-    });
-    return;
-  }
-  mockClassicIndex=i;
-  byId("mock-number").textContent="Question "+(i+1)+" of "+mockItems.length;
-  byId("mock-stem").textContent=item.q;
-  const options=byId("mock-options");
-  options.replaceChildren();
-  item.opts.forEach((s,n)=>{
-    const label=document.createElement("label"),input=document.createElement("input");
-    input.type="radio"; input.name="answer"; input.value="ABC"[n]; input.required=true;
-    label.append(input,textNode("span","ABC"[n]+". "+s));options.append(label);
-  });
-  byId("mock-submit").textContent=i===mockItems.length-1?"Finish exam":"Submit & continue";
-}
-byId("mock-form").addEventListener("submit",event=>{
-  event.preventDefault();
-  const choice=new FormData(event.currentTarget).get("answer");
-  if(choice) {saveMockChoice(mockClassicIndex,choice);route();}
-});
-byId("mock-restart").addEventListener("click",()=>{
-  mockAnswers=[];mockDeadline=null;mockItems=lectureMockItems;
-  persistMockAttempt();location.hash="#mock";
-});
+// Exam Prep Center • all study records stay in this browser.
+const mockDuration=90*60*1000, mockTimerBar=byId("mock-timer-bar"),mockTimer=byId("mock-timer");
+let mockMode=null,mockAnswers=[],mockDeadline=null,mockClockTask;
+const prep=(()=>{
+ const view=byId("prep-view"), key="id-mock-v1", shelf="prep-v2", bank=new Map(), topics=new Map();
+ const node=textNode, el=(tag,cls,...kids)=>{const n=node(tag,"",cls);n.append(...kids);return n};
+ const row=(...kids)=>el("div","row",...kids),stack=(...kids)=>el("div","stack",...kids),panel=(...kids)=>el("div","panel stack",...kids);
+ const p=(s,cls)=>node("p",s,cls),sm=s=>node("small",s),heading=s=>node("h3",s);
+ function button(s,fn,cls="",pressed){const b=node("button",s,cls);b.type="button";b.onclick=fn;if(pressed!==undefined)b.setAttribute("aria-pressed",String(pressed));return b}
+ function link(s,href,cls=""){const a=node("a",s,"link "+cls);a.href=href;return a}
+ function shuffle(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ function read(k){try{return JSON.parse(readPreference(k))}catch{return null}}
+ function save(k,v){const ok=savePreference(k,JSON.stringify(v));if(!ok)byId("prep-warning").hidden=false;return ok}
+ function beep(name){
+   if(studyFocus)return;
+   if(!soundEnabled||document.hidden||pageAway||audioContext?.state!=="running")return;
+   const seq={yes:[523,784],no:[370,311],done:[523,659,784,1047],launch:[392,587,784],mark:[784,988]}[name];
+   seq.forEach((f,i)=>tone("sine",f,f,.19,audioContext.currentTime+.015+i*.085,.15,{attack:.012,pan:i%2?.35:-.35}));
+ }
+ const ids=["principles-of-antimicrobial-therapy","antimicrobial-resistance","antimicrobial-stewardship","bloodstream-infections","infective-endocarditis","lower-respiratory-tract-cap-hap-and-vap","hospital-and-ventilator-associated-pneumonia","upper-respiratory-tract-infections","infectious-diarrhea","clostridium-difficile-infection","cns-infections","brucellosis","surgical-prophylaxis","skin-and-soft-tissue-infections","diabetic-foot-infections","bone-and-joint-infections","sexually-transmitted-infections","intra-abdominal-infections","febrile-neutropenia","urinary-tract-infections","common-parasitic-infections-head-and-body-lice-pinworm"];
+ mockTopicOrder.forEach((t,i)=>topics.set(t,lectures.find(l=>l.id===ids[i])));
+ const training=[];
+ for(const [topic,l] of topics)for(const c of l.cases){
+   const x={id:c.id,topic,c,q:[c.vignette,c.question].filter(Boolean).join("\n\n"),opts:c.choices.map(o=>o.name),key:"ABC"[c.choices.findIndex(o=>o.id===c.bestAnswerId)]};
+   bank.set(x.id,x);training.push(x);
+ }
+ // Use the full stem to derive an ID independent of presentation order.
+ function qid(q){let h=2166136261;for(const c of q.q)h=Math.imul(h^c.charCodeAt(0),16777619);return "exam-"+(h>>>0).toString(36)}
+ mixedMockItems.forEach(q=>{q.id=qid(q);bank.set(q.id,q)});
+ let state={marks:{},guesses:{},miss:{},repeats:{},history:[],quick:null},exam=null,stored=true,cache="",sessionMode="classic",random=false;
+ function syncShelf(){const old=read(shelf);
+ if(old&&typeof old==="object"&&!Array.isArray(old)){
+   for(const k of ["marks","guesses","miss","repeats"])if(old[k]&&typeof old[k]==="object")for(const id of Object.keys(old[k]))if(bank.has(id)&&old[k][id])state[k][id]=old[k][id];
+   if(Array.isArray(old.history))state.history=old.history.filter(z=>z&&typeof z.date==="number"&&Number.isFinite(z.score)&&Number.isFinite(z.total)).slice(0,25);
+   const r=old.quick;if(r&&Array.isArray(r.ids)&&r.ids.length&&r.ids.every(id=>bank.has(id))&&Array.isArray(r.answers)&&r.answers.length<=r.ids.length&&r.answers.every(a=>"ABC".includes(a))&&Number.isInteger(r.index)&&r.index>=0&&r.index<r.ids.length)state.quick=r;
+ }
+ }
+ syncShelf();
+ function keep(){return save(shelf,state)}
+ function bind(){mockItems=exam?exam.ids.map(id=>bank.get(id)):lectureMockItems;mockDeadline=exam?.deadline||null;mockAnswers=exam?.answers||[]}
+ function load(){
+   const raw=readPreference(key);
+   if(!stored||raw===cache)return;
+   cache=raw;exam=null;
+   let v;try{v=JSON.parse(raw)}catch{}
+   const a=Array.isArray(v)?v:v?.answers;
+   if(Array.isArray(a)&&a.length<=84&&a.every(x=>x===null||["A","B","C"].includes(x))){
+     const d=Number.isSafeInteger(v.deadline)&&v.deadline>0?v.deadline:null;
+     if(v.version===2&&Array.isArray(v.ids)&&v.ids.length===84&&new Set(v.ids).size===84&&v.ids.every(id=>bank.has(id)&&!bank.get(id).c)&&["classic","active"].includes(v.mode)&&d){
+       exam=v;
+       if(!Number.isInteger(exam.i)||exam.i<0||exam.i>=84)exam.i=0;
+       if(!exam.flags)exam.flags={};if(!exam.guesses)exam.guesses={};
+     }else if(v.version!==2&&(a.length||d)){
+       const list=v.order==="lectures"?lectureMockItems:mixedMockItems;
+       exam={version:2,ids:list.map(x=>x.id),answers:a,deadline:d,i:Math.min(83,a.length),flags:{},guesses:{},mode:"legacy",uid:"old-"+(d||Date.now()),done:a.length===84};
+     }
+   }bind()
+ }
+ function persist(){bind();cache=JSON.stringify(exam);stored=save(key,exam)}
+ const count=()=>mockAnswers.filter(Boolean).length;
+ const grade=()=>mockItems.reduce((n,q,i)=>n+Number(q.key===mockAnswers[i]),0);
+ const expired=()=>!!mockDeadline&&Date.now()>=mockDeadline;
+ const finished=()=>!!exam&&(!!exam.done||expired()||(exam.mode==="active"&&count()===84));
+ const running=()=>!!exam&&!finished();
+ function archive(){
+   if(!exam||!finished()||exam.archived)return;
+   if(!state.history.some(z=>z.uid===exam.uid)){
+     mockItems.forEach((q,i)=>{
+       if(mockAnswers[i]&&mockAnswers[i]!==q.key)miss(q.id);
+       if(exam.flags[q.id])state.marks[q.id]=1;
+       if(exam.guesses[q.id])state.guesses[q.id]=1;
+     });
+     historyRow({uid:exam.uid,date:Math.min(Date.now(),mockDeadline||Date.now()),label:"Mock · "+(exam.mode==="active"?"Active":exam.mode==="classic"?"Classic":"Previous"),score:grade(),total:84,skipped:84-count(),stats:reportRows().filter(x=>x.bad||x.skip).map(x=>[x.t,x.bad,x.skip])});
+   }
+   exam.timedOut=!!exam.timedOut||(!exam.done&&expired());exam.done=true;
+   if(exam.mode==="legacy"){exam.mode="classic";exam.deadline=exam.deadline||Date.now()}
+   keep();exam.archived=true;persist()
+ }
+ function historyRow(z){state.history=[z,...state.history.filter(x=>x.uid!==z.uid)].slice(0,25)}
+ function miss(id){state.miss[id]=1;state.repeats[id]=(Number(state.repeats[id])||0)+1}
+ function nav(to){if(location.hash===to)route();else location.hash=to}
+ function bar(g,b,n){const m=el("div","measure");m.setAttribute("aria-hidden","true");for(const [v,c] of [[g,"good"],[b,"bad"]]){const part=el("i",c);part.style.width=(100*v/Math.max(1,n))+"%";m.append(part)}return m}
+ function display(title,...kids){
+   const h=node("h2",title);h.tabIndex=-1;
+   const toggle=button(studyFocus?"Focus on":"Focus mode",()=>{}, "",studyFocus);toggle.id="da-focus-sub";
+   view.replaceChildren(el("div","row spread topline",link("‹ Prep Center","#prep"),toggle,link("All lectures","#directory")),panel(h,...kids));focusStyle();
+   document.title="Dose Arcade · "+title;
+   window.scrollTo({top:0,behavior:"instant"});h.focus({preventScroll:true})
+ }
+ function flagButtons(q,inExam=false,after=null){
+   const obj=inExam?exam:state;
+   const box=el("div","row tags");
+   for(const [k,off,on] of [[inExam?"flags":"marks","⚑ Flag","⚑ Flagged"],["guesses","I guessed","Guessed ✓"]]){
+     const b=button(obj[k][q.id]?on:off,()=>{
+       if(inExam&&(!running()||!checkFresh())){route();return}
+       const onNow=!obj[k][q.id];if(onNow)obj[k][q.id]=1;else delete obj[k][q.id];
+       b.setAttribute("aria-pressed",String(onNow));b.textContent=onNow?on:off;
+       if(inExam)persist();else keep();if(onNow)beep("mark");if(after)after()
+     },"",!!obj[k][q.id]);box.append(b)
+   }return box
+ }
+ function checkFresh(){return !stored||readPreference(key)===cache}
+ function toggleMain(){
+   const area=byId("prep-flagbar"),q=mockMode==="active"?mockItems[currentCase.number-1]:bank.get(currentCase.id);
+   area.hidden=!q;if(q)area.replaceChildren(flagButtons(q,!!mockMode))
+ }
+ function clue(c){
+   const note=el("div","note",node("strong","Decisive clue"),p(c.decisiveClue),sm(pagesLabel(c.decisiveCluePages)));
+   return note
+ }
+ function lectureFeedback(c,ok){
+   const box=byId("prep-clue");box.replaceChildren();
+   if(!ok)box.append(node("strong","Best answer: "+c.choices.find(o=>o.id===c.bestAnswerId).name,"right"));if(c.decisiveClue)box.append(clue(c));const more=pairLink(c.id);if(more&&!championshipPlaying&&!review)box.append(more);
+   if(bank.has(c.id)&&!championshipPlaying){if(!ok)miss(c.id);else if(review&&!(profile.results[c.id]&MISTAKE))delete state.miss[c.id];keep()}
+ }
+ function pool(kind="all"){
+   return Array.from(bank.values()).filter(q=>{
+     if(!q.c&&running())return false;
+     const wrong=!!(q.c?(profile.results[q.id]&MISTAKE):state.miss[q.id]);
+     if(kind==="guessed")return state.guesses[q.id];if(kind==="flagged")return state.marks[q.id];
+     if(kind==="repeated")return wrong&&state.repeats[q.id]>=2;
+     if(kind==="all")return wrong||state.guesses[q.id]||state.marks[q.id];
+     return wrong&&(kind==="mistakes"||(kind==="lecture"?!!q.c:!q.c))
+   })
+ }
+ function updateHub(){
+   syncProfile();
+   byId("world-counter").textContent=training.filter(q=>profile.results[q.id]&SOLVED).length+" / "+training.length+" solved";
+   byId("da-status").textContent=running()?count()+" / 84 answered · Timer "+(mockDeadline?"running":"paused"):finished()?grade()+" / 84 correct · Exam complete":"84 questions · 90 minutes";
+   byId("da-launch").textContent=running()?"Resume exam →":finished()?"View results →":"Mock exam →";
+   byId("da-nav0").textContent=state.quick?"Resume · "+(state.quick.index+1)+" / "+state.quick.ids.length:"5, 10 or 20 questions";
+   byId("da-nav2").textContent=pool().length?pool().length+" to revisit":"Missed & saved";
+ }
+ function setup(){
+   const modes=el("div","mode");
+   const start=button("Start 90-minute exam",()=>{
+     load();if(exam){route();return}
+     const list=random?shuffle(mixedMockItems):lectureMockItems;
+     exam={version:2,uid:"mock-"+Date.now(),deadline:Date.now()+mockDuration,mode:sessionMode,ids:list.map(q=>q.id),answers:[],i:0,flags:{},guesses:{},done:false};persist();beep("launch");nav("#mock/"+sessionMode)
+   },"go");
+   const order=el("select");order.setAttribute("aria-label","Question order");
+   for(const name of ["By lecture","Shuffled"])order.append(node("option",name));
+   order.selectedIndex=Number(random);order.onchange=()=>{random=!!order.selectedIndex};
+   for(const [id,label,desc] of [["classic","Classic","Exam simulation. Change answers, flag questions and navigate freely. Feedback appears after submission."],["active","Active","Play in the arena. Get feedback after each answer. Submitted choices are final."]]){
+     const b=button("",()=>{sessionMode=id;for(const x of modes.children)x.setAttribute("aria-pressed",String(x===b))},"",sessionMode===id);
+     b.append(node("b",label),sm(desc));modes.append(b)
+   }
+   display("Mock exam",p("84 questions · 90 minutes","chip"),modes,stack(node("b","Question order"),order),p("The timer keeps running if you leave. Your mode stays fixed until you finish. Only start when you’re ready.","note"),row(start,link("Back","#prep")))
+ }
+ function continueOld(){
+   const choose=m=>{exam.mode=m;exam.deadline=exam.deadline||Date.now()+mockDuration;persist();nav("#mock/"+m)};
+   display("Resume your exam",p(count()+" answers restored. Keep the same order and time remaining. Choose a mode to continue."),row(button("Continue Classic",()=>choose("classic"),"go"),button("Continue Active",()=>choose("active"))))
+ }
+ function choices(q,chosen,fn,locked=false){
+   const list=stack();list.setAttribute("role","group");list.setAttribute("aria-label","Answer choices");
+   q.opts.forEach((o,i)=>{
+     const a="ABC"[i],b=button("",()=>fn(a,list),"choice",chosen===a);
+     b.append(node("span",a),node("span",o));b.disabled=locked;
+     if(locked&&q.key===a)b.classList.add("correct");else if(locked&&a===chosen)b.classList.add("incorrect");
+     list.append(b)
+   });return list
+ }
+ function selectOption(a,list){Array.from(list.children).forEach((b,j)=>b.setAttribute("aria-pressed",String(a==="ABC"[j])))}
+ function classic(open=false){
+   if(!running()||!checkFresh()){route();return}
+   const i=exam.i,q=mockItems[i],total=mockItems.length;
+   const stats=sm(""),map=el("details",""),summary=node("summary",""),grid=el("div","map");
+   map.open=open;map.append(summary,sm("Green = answered · Gold dot = flagged · Outline = current question"),grid);
+   function update(){
+     stats.textContent=count()+" of "+total+" answered";
+     summary.textContent="Question map · "+(84-count())+" unanswered · "+Object.keys(exam.flags).length+" flagged";
+     Array.from(grid.children).forEach((b,j)=>{
+       const marked=!!exam.flags[mockItems[j].id],answered=!!mockAnswers[j];
+       b.className=(answered?"answered ":"")+(marked?"marked":"");
+       b.setAttribute("aria-label","Question "+(j+1)+(answered?", answered":", unanswered")+(marked?", flagged":""))
+     })
+   }
+   function jump(j){if(!running()||!checkFresh()){route();return}exam.i=j;persist();classic()}
+   for(let j=0;j<total;j++){const b=button(String(j+1),()=>jump(j));if(i===j)b.setAttribute("aria-current","true");grid.append(b)}
+   const flags=flagButtons(q,true,update);
+   const meter=el("div","");function paint(){const m=bar(count(),0,84);m.firstElementChild.className="";meter.replaceChildren(m)}
+   const answers=choices(q,mockAnswers[i],(a,list)=>{
+     if(!running()||!checkFresh()){route();return}exam.answers[i]=a;persist();selectOption(a,list);update();paint()
+   });
+   const prev=button("Previous",()=>jump(i-1));prev.disabled=i===0;
+   update();paint();
+   display("Question "+(i+1)+" of 84",el("div","row spread",stats,flags),meter,p(q.q,"stem"),answers,
+     el("div","row spread",row(prev,button(i===83?"Review & submit":"Next →",()=>i===83?confirmFinish():jump(i+1),"go")),button("Finish exam",confirmFinish)),map);
+ }
+ function confirmFinish(){
+   if(!running()||!checkFresh()){route();return}
+   const opts=row(button("Return to question",()=>classic()),button("Submit exam",()=>{
+     if(!running()||!checkFresh()){route();return}exam.done=true;persist();beep("done");celebrate();route()
+   },"go"));
+   const skipped=mockItems.findIndex((q,i)=>!mockAnswers[i]);
+   if(skipped>=0)opts.prepend(button("Go to first blank",()=>{exam.i=skipped;classic()}));
+   display("Submit this exam?",p(count()+" answered · "+(84-count())+" unanswered · "+Object.keys(exam.flags).length+" flagged","chip"),p("Unanswered questions earn no credit. You won’t be able to change your answers after submitting."),opts)
+ }
+ function saveActive(i,a){
+   if(!running()||!checkFresh()||i!==mockAnswers.length||exam.mode!=="active")return false;
+   exam.answers.push(a);exam.i=Math.min(83,i+1);if(count()===84)exam.done=true;
+   persist();if(exam.done){celebrate();clearTimeout(mockClockTask);mockTimerBar.hidden=true;archive()}return true
+ }
+ function timer(){
+   clearTimeout(mockClockTask);mockTimerBar.hidden=true;
+   if(!running()||!mockDeadline)return;
+   const seconds=Math.ceil((mockDeadline-Date.now())/1000);
+   if(seconds<=0){route();return}
+   mockTimerBar.hidden=false;
+   const time=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,"0")).join(":");
+   mockTimer.textContent="Time left "+time;mockTimer.dataset.low=String(seconds<=300);
+   mockClockTask=setTimeout(()=>{if(expired()||!checkFresh())route();else timer()},Math.max(20,mockDeadline-Date.now()-(seconds-1)*1000+5))
+ }
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&exam&&!exam.archived){if(expired()||!checkFresh())route();else timer()}});
+
+ function reportRows(){
+   return mockTopicOrder.map(t=>{
+     const group=mockItems.map((q,i)=>({q,a:mockAnswers[i]})).filter(x=>x.q.topic===t);
+     const good=group.filter(x=>x.q.key===x.a).length,skip=group.filter(x=>!x.a).length;
+     return {t,good,skip,bad:group.length-good-skip,n:group.length}
+   }).sort((a,b)=>b.bad-a.bad||b.skip-a.skip)
+ }
+ function scoreBlock(n,total,skipped){
+   const badge=node("div",Math.round(100*n/total)+"%","score");badge.style.setProperty("--degree",360*n/total+"deg");
+   return el("div","summary",badge,el("div","",heading(n+" / "+total+" correct"),p((total-n-skipped)+" incorrect · "+skipped+" unanswered","dim")))
+ }
+ function topicList(rows,fromExam){
+   const list=el("div","list");
+   for(const {t,good,bad,skip,n} of rows){
+     const actions=row(link("Lecture",lectureLink(topics.get(t))));
+     if(bad||skip)actions.prepend(button("Practice topic",()=>begin(byTopic([t],5),"Topic practice")));
+     list.append(el("div","item",el("div","row spread",node("span",t,"topic-name"),node("b",good+" / "+n,bad?"wrong":skip?"muted":"right")),
+         bar(good,bad,n),sm(good+" correct · "+bad+" incorrect"+(fromExam?" · "+skip+" unanswered":"")),actions))
+   }return list
+ }
+ function byTopic(ts,n=10){
+   const groups=ts.map(t=>{const arr=shuffle(training.filter(q=>q.topic===t));return arr.sort((a,b)=>rank(b)-rank(a))});
+   const result=[];
+   while(result.length<n&&groups.some(g=>g.length))for(const g of groups)if(g.length&&result.length<n)result.push(g.shift());
+   return result
+ }
+ function rank(q){return (profile.results[q.id]&MISTAKE)?4:!profile.results[q.id]?3:state.guesses[q.id]?2:1}
+ function weakTopics(){
+   const rows=[];
+   for(const t of topics.keys()){
+     const group=training.filter(x=>x.topic===t&&profile.results[x.id]);
+     if(group.length){const bad=group.filter(x=>profile.results[x.id]&MISTAKE).length;rows.push({t,bad,skip:0,good:group.length-bad,n:group.length})}
+   }return rows.sort((a,b)=>b.bad-a.bad)
+ }
+ function weakness(){
+   const rows=weakTopics(),data=finished()?reportRows():[],ts=Array.from(new Set([...data,...rows].filter(x=>x.bad).map(x=>x.t)));
+   const content=[p("Topics with the most missed questions appear first. A few answers can’t establish mastery.","dim")];
+   if(ts.length)content.push(button("Practice my weaknesses →",()=>begin(byTopic(ts),"Weak topics"),"go"));
+   if(data.length)content.push(heading("Latest mock exam"),topicList(data,true));
+   if(rows.length)content.push(heading("Lecture practice"),sm("Only attempted cases are shown. A mistake stays open until you clear it in review."),topicList(rows,false));
+   if(!rows.length&&!data.length)content.push(p("Complete a mock exam or try a quick practice set to see a breakdown here.","note"),row(link("Quick practice","#prep/quick","go"),link("Mock exam","#mock")));
+   display("My weaknesses",...content)
+ }
+ function report(){
+   const rows=reportRows(),ts=rows.filter(r=>r.bad).map(r=>r.t);
+   const actions=row(link("Review mistakes","#prep/review/mock"),button("New attempt",()=>{
+     display("Start a new attempt?",p("Your score and topics will stay in History. This detailed answer sheet will be replaced. Saved mistakes will return after the next exam."),row(button("Keep results",report),button("Continue to setup",()=>{if(!checkFresh()){route();return}exam=null;persist();nav("#mock")},"go")))
+   }));
+   if(ts.length)actions.prepend(button("Practice my weaknesses",()=>begin(byTopic(ts),"Weak topics"),"go"));
+   const list=el("div","list"),filters=el("div","row tags");
+   const tests={"All":()=>true,"Incorrect":(q,a)=>a&&a!==q.key,"Unanswered":(q,a)=>!a,"Flagged":q=>exam.flags[q.id],"Guessed":q=>exam.guesses[q.id]};
+   function filter(name){
+     list.replaceChildren();list.scrollTop=0;
+     for(const b of filters.children)b.setAttribute("aria-pressed",String(b.textContent===name));
+     mockItems.forEach((q,i)=>{
+       const a=mockAnswers[i];if(!tests[name](q,a))return;
+       const type=a===q.key?"Correct":a?"Incorrect":"Unanswered";
+       list.append(el("details","item",node("summary","Q"+(i+1)+" · "+type+" · "+q.topic),stack(p(q.q),p(a?"Your choice: "+q.opts["ABC".indexOf(a)]:"No answer",a===q.key?"right":"wrong"),p("Best answer: "+q.correct,"right"),p(q.why,"note"),flagButtons(q))))
+     });
+     if(!list.childElementCount)list.append(sm("No questions in this group."))
+   }
+   for(const name of Object.keys(tests))filters.append(button(name,()=>filter(name)));
+   filter("All");
+   display(exam.timedOut?"Time’s up":"Exam results",scoreBlock(grade(),84,84-count()),actions,
+     heading("Performance by topic"),sm("Practice opens related lecture cases and leaves your exam score unchanged."),topicList(rows,true),heading("Answer sheet"),filters,list)
+ }
+ function historyView(){
+   const history=state.history.map(z=>{
+     const item=el("div","item",el("div","row spread",node("strong",z.label),node("b",z.score+" / "+z.total,"right")),sm(new Date(z.date).toLocaleString("en-GB")+(z.skipped?" · "+z.skipped+" unanswered":"")));
+     if(z.uid===exam?.uid&&finished())item.append(link("View results","#mock"));
+     else if(z.stats?.length)item.append(el("details","",node("summary","Topics to revisit"),...z.stats.map(([t,b,s])=>p(t+" · "+b+" incorrect · "+s+" blank","dim"))));
+     return item
+   });
+   display("Practice history",sm("Last 25 completed sessions in this browser. Prep history is separate from the lecture backup code."),...(history.length?history:[p("No completed sessions yet."),link("Try quick practice","#prep/quick","go")]))
+ }
+ function reviewList(kind){
+   const options={all:"All saved",mistakes:"Mistakes",lecture:"Lectures",mock:"Mock",repeated:"Repeated",flagged:"Flagged",guessed:"Guessed"};
+   if(!Object.prototype.hasOwnProperty.call(options,kind))kind="all";
+   const filters=el("div","row tags");
+   for(const [k,name] of Object.entries(options))filters.append(button(name+" · "+pool(k).length,()=>nav("#prep/review/"+k),"",k===kind));
+   const qs=pool(kind),list=el("div","list");
+   for(const q of qs){
+     list.append(el("div","item",p((q.c?"Lecture":"Mock")+" · "+q.topic,"chip"),p(q.q),row(button("Retry",()=>begin([q],"Review")),flagButtons(q,false,()=>{const y=window.scrollY;reviewList(kind);window.scrollTo({top:y,behavior:"instant"})}))))
+   }
+   const content=[filters];
+   if(running())content.push(p("Mock items are hidden until you finish the current exam.","note"));
+   if(qs.length)content.push(button("Review "+Math.min(qs.length,20)+" questions →",()=>begin(shuffle(qs).slice(0,20),"Review"),"go"),
+     sm("A correct retry clears a mistake. Flags and guesses stay until you switch them off."),list);
+   else content.push(p("Nothing to review in this group.","note"),link("Quick practice","#prep/quick"));
+   display("Review mistakes",...content)
+ }
+ function quickSetup(){
+   let n=5;const sizes=row(),select=el("select");select.setAttribute("aria-label","Practice topic");
+   for(const name of ["All lectures",...topics.keys()])select.append(node("option",name));
+   const info=sm(""),start=button("",()=>{
+     const qs=select.selectedIndex?byTopic([select.value],n):shuffle(training).sort((a,b)=>rank(b)-rank(a)).slice(0,n);
+     begin(qs,"Quick practice")
+   },"go");
+   function update(){
+     const size=select.selectedIndex?Math.min(n,topics.get(select.value).cases.length):n;
+     start.textContent="Start "+size+" questions →";
+     info.textContent=size===n?"Mistakes and unseen cases come first.":size+" cases available for this topic. No repeats in a set.";
+     for(const b of sizes.children)b.setAttribute("aria-pressed",String(Number(b.textContent)===n))
+   }
+   for(const i of [5,10,20])sizes.append(button(String(i),()=>{n=i;update()}));
+   select.onchange=update;update();
+   const parts=[p("Rapid fire · No timer or battle animations. Get the clue and explanation after each answer.","dim")];
+   if(state.quick&&(!running()||state.quick.ids.every(id=>bank.get(id).c)))parts.push(link("Resume "+state.quick.label+" · "+(state.quick.index+1)+" / "+state.quick.ids.length,"#prep/run","go"));
+   const surprise=el("input","");surprise.type="checkbox";surprise.checked=readPreference("da-surprise")==="yes";
+   surprise.onchange=()=>savePreference("da-surprise",surprise.checked?"yes":"no");
+   display("Quick practice",...parts,heading("Choose a topic"),select,heading("Questions"),sizes,info,el("label","event-switch",surprise,node("span","Include one surprise clinical event · Mixed topics, unscored")),start,sm("Lecture answers count toward your usual first-try progress. Mock retries never change your exam score."))
+ }
+ function begin(qs,label){
+   if(!qs.length)return;
+   function start(){
+     state.quick={ids:qs.map(q=>q.id),answers:[],index:0,uid:"set-"+Date.now(),label};
+     if(label==="Quick practice"&&readPreference("da-surprise")==="yes"&&qs.length>1){
+       state.quick.eventAt=1+Math.floor(Math.random()*(qs.length-1));
+       state.quick.eventId=shuffle(pairs.filter(x=>!qs.some(q=>q.id===x.id)))[0]?.id||pairs[0].id;
+     }
+     keep();beep("launch");nav("#prep/run")
+   }
+   if(state.quick&&running()&&state.quick.ids.some(id=>!bank.get(id).c)){display("Review on hold",p("You have an unfinished practice set containing mock questions. Resume the exam or replace this set."),row(link("Resume exam","#mock"),button("Replace set",start)));return}
+   if(state.quick)display("Replace your current set?",p("Starting this set closes the unfinished one. Submitted answers still count."),row(link("Resume current set","#prep/run"),button("Start new set",start,"go")));
+   else start()
+ }
+ function practice(){
+   const r=state.quick;if(!r){quickSetup();return}
+   if(running()&&r.ids.some(id=>!bank.get(id).c)){display("Review on hold",p("Finish the current mock exam to unlock its question bank."),link("Resume exam","#mock","go"));return}
+   if(r.eventAt===r.index&&r.eventId){
+     return eventRound(pairs.find(x=>x.id===r.eventId),()=>{delete r.eventAt;delete r.eventId;keep();practice()})
+   }
+   const i=r.index,q=bank.get(r.ids[i]),a=r.answers[i],total=r.ids.length;
+   const score=()=>r.answers.filter((x,j)=>x===bank.get(r.ids[j]).key).length;
+   let selected=null;
+   const submit=button("Check answer",()=>{
+     if(!selected||r.answers[i]||r!==state.quick||r.index!==i)return;
+     const ok=selected===q.key;r.answers.push(selected);
+     if(q.c){
+       weeklyHunt.record(q.id,ok);
+       if(championshipConfigured&&championshipPlayer){recordChampionshipAnswer(q.id,ok);void syncChampionshipScore()}
+       recordAnswer(q.id,ok,true);refreshCrew()
+     }
+     if(!ok)miss(q.id);else delete state.miss[q.id];
+     keep();beep(ok?"yes":"no");practice()
+   },"go");submit.disabled=true;
+   const opts=choices(q,a,(x,list)=>{selected=x;selectOption(x,list);submit.disabled=false},!!a);
+   const parts=[el("div","row spread",p(q.topic,"chip"),flagButtons(q)),bar(score(),r.answers.length-score(),total),p(q.q,"stem"),opts];
+   if(!a)parts.push(row(submit));
+   else{
+     const ok=q.key===a;
+     const verdict=node("strong",ok?"Correct":"Best answer: "+q.opts["ABC".indexOf(q.key)],ok?"right":"wrong");
+     parts.push(verdict);
+     if(q.c){
+       parts.push(clue(q.c));const more=pairLink(q.id);if(more)parts.push(more);
+       const choice=q.c.choices["ABC".indexOf(a)];
+       if(choice.explanation!==q.c.decisiveClue)parts.push(p(choice.explanation));
+       parts.push(el("details","",node("summary","Compare all options"),...q.c.choices.map(o=>el("div","item",node("strong",o.name,o.id===q.c.bestAnswerId?"right":""),p(o.explanation),sm((o.pageSource||q.topic)+" · "+pagesLabel(o.pages))))))
+     }else parts.push(p(q.why,"note"));
+     const next=button(i+1===total?"See results":"Next question →",()=>{
+       if(r.index!==i||r!==state.quick)return;
+       if(i+1<total){r.index++;keep();practice();return}
+       const missed=r.ids.filter((id,j)=>r.answers[j]!==bank.get(id).key).map(id=>bank.get(id));
+       historyRow({uid:r.uid,label:r.label,date:Date.now(),score:score(),total});state.quick=null;keep();beep("done");celebrate();
+       const actions=row(link("New set","#prep/quick","go"),link("Review mistakes","#prep/review"));
+       if(missed.length)actions.prepend(button("Retry missed",()=>begin(missed,"Review")));
+       display("Set complete",scoreBlock(score(),total,0),actions)
+     },"go");
+     parts.push(row(next))
+   }
+   display(r.label+" · "+(i+1)+" / "+total,...parts);
+   if(a){const target=parts[4];target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:"center"})}
+ }
+// Companion modes are private practice. None of these records use the championship transport.
+ const trainingIds=training.map(x=>x.id).sort();
+ const mapNames=["Principles","Resistance","Stewardship","Bloodstream","Endocarditis","CAP","HAP / VAP","URTI","Diarrhea","C. difficile","Meningitis","Brucellosis","Surgery","Skin & tissue","Diabetic foot","Bone & joint","Abdominal","STIs","Febrile neutropenia","UTI","Parasites"];
+ function mapView(){
+   syncProfile();
+   const rows=mockTopicOrder.map((t,i)=>{
+     const cases=topics.get(t).cases;
+     const solved=cases.filter(c=>profile.results[c.id]&SOLVED).length;
+     const missed=cases.filter(c=>profile.results[c.id]&MISTAKE).length;
+     const first=cases.filter(c=>profile.results[c.id]&FIRST).length;
+     const stage=missed?2:first===cases.length?4:solved===cases.length?3:solved?1:0;
+     return {i,t,solved,missed,first,stage,n:cases.length}
+   });
+   const colors=["#979cbf","#b193ff","#ffb78d","#95efcf","#ffdc77"];
+   const states=["Unvisited","Started","Review","Cleared","All first try"];
+   const galaxy=el("div","galaxy"),tiles=[];
+   const readout=el("div","mapread");readout.setAttribute("aria-live","polite");
+   function selectPlanet(r){
+     tiles.forEach((x,i)=>x.setAttribute("aria-pressed",String(i===r.i)));
+     const actions=row(link("Open lecture",lectureLink(topics.get(r.t)),"go"),button("Practice topic",()=>begin(byTopic([r.t],5),"Topic practice")));
+     if(r.missed)actions.append(button("Retry missed",()=>begin(pool("lecture").filter(q=>q.topic===r.t),"Review")));
+     const status=node("b",states[r.stage]);status.style.color=colors[r.stage];
+     readout.replaceChildren(el("div","row spread",heading(r.t),status),bar(r.solved,0,r.n),p(r.solved+" of "+r.n+" solved · "+r.first+" first try · "+r.missed+" to review","dim"),actions);
+   }
+   rows.forEach(r=>{
+     const b=button("",()=>{selectPlanet(r);beep("mark");readout.scrollIntoView({block:"nearest",behavior:"auto"})},"world",false);
+     b.style.setProperty("--planet",colors[r.stage]);b.style.setProperty("--tilt",(-32+((r.i*41)%64))+"deg");
+     const disc=el("span","planet"+(r.i%3===0?" ringed":""));disc.setAttribute("aria-hidden","true");
+     const nm=node("span",mapNames[r.i]);b.append(disc,nm,sm(r.solved+"/"+r.n+(r.missed?" · !":"")));
+     b.setAttribute("aria-label",r.t+", "+states[r.stage]+", "+r.solved+" of "+r.n+" solved");tiles.push(b);galaxy.append(b)
+   });
+   const legend=el("div","row legend");states.forEach((s,i)=>{const n=node("span","● "+s);n.style.color=colors[i];legend.append(n)});
+   selectPlanet(rows.find(r=>r.missed)||rows.find(r=>r.solved<r.n)||rows[0]);
+   display("Learning map",p(rows.reduce((n,r)=>n+r.solved,0)+" / "+training.length+" lecture cases solved · On this device","chip"),legend,galaxy,readout,sm("Select a planet for details. Colors describe lecture progress, not clinical competence. Mock scores are separate."))
+ }
+ // Share an opaque round seed and a short result, not names or a player's answer record.
+ // A checksum detects typing errors only. This is a friendly comparison, not an authenticated score.
+ function digest(s){let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0}
+ const fingerprint=digest(trainingIds.map(id=>{const q=bank.get(id);return [id,q.q,...q.opts,q.key].join("|")}).join("~")).toString(36).toUpperCase().padStart(7,"0").slice(-5);
+ const duelKey="duel.v1",loaded=read(duelKey);
+ const duels=Array.isArray(loaded)?loaded.filter(x=>x&&typeof x.id==="string"&&Array.isArray(x.a)&&x.a.every(c=>["A","B","C"].includes(c))&&Number.isFinite(x.start)).slice(0,16):[];
+ let duelClock,duelVisible=null;
+ function checksum(piece){return digest(piece).toString(36).toUpperCase().padStart(4,"0").slice(-3)}
+ function sign(piece){return piece+"-"+checksum(piece)}
+ function deal(id){
+   const [,version,size,seed]=id.split("-");if(version!==fingerprint)return [];
+   let x=id.startsWith("DA2-")?digest(seed):parseInt(seed,36)>>>0;
+   const arr=trainingIds.slice();
+   for(let i=arr.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;const j=Math.floor((x/4294967296)*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
+   return arr.slice(0,Number(size)).map(k=>bank.get(k))
+ }
+ function decode(raw){
+   const code=raw.trim().split("#prep/duel/").pop().trim().toUpperCase();
+   const auto=/^DA2-([A-Z0-9]{5})-(5|10)-[A-F0-9]{32}-[A-Z0-9]{3}$/.exec(code);
+   if(auto)return auto[1]===fingerprint&&sign(code.slice(0,-4))===code?{id:code,n:+auto[2],peer:null}:null;
+   const m=/^(DA1-([A-Z0-9]{5})-(5|10)-[A-Z0-9]{7}-[A-Z0-9]{3})(?:-R(\d{1,2})-(\d{1,3})-([A-Z0-9]{3}))?$/.exec(code);
+   if(!m||m[2]!==fingerprint||sign(m[1].slice(0,-4))!==m[1])return null;
+   if(m[4]&&(sign(code.slice(0,-4))!==code||+m[4]>+m[3]||+m[5]>+m[3]*60))return null;
+   return {id:m[1],n:+m[3],peer:m[4]?{score:+m[4],seconds:+m[5]}:null}
+ }
+ function storeMatch(m){const old=duels.indexOf(m);if(old>=0)duels.splice(old,1);duels.unshift(m);duels.length=Math.min(16,duels.length);save(duelKey,duels)}
+ function inviteBox(code,result=false){
+   const online=/^https?:$/.test(location.protocol) && !/^(localhost|127[.]0[.]0[.]1|\[::1\])$/.test(location.hostname);
+   const value=online?location.href.split(/[?#]/)[0]+"#prep/duel/"+code:code;
+   const output=el("input","sharecode");output.readOnly=true;output.value=value;output.setAttribute("aria-label",result?"Result code or link":"Challenge code or link");output.onclick=()=>output.select();
+   const note=sm(liveId(code)?"Send this link once to one friend. Both scores appear automatically.":online?"Your friend can open this link.":"Both players need this version of the file. Paste the code into Challenge a friend.");
+   note.setAttribute("role","status");
+   const copy=button("Copy "+(result?"result":"link"),async()=>{
+     try{await navigator.clipboard.writeText(value);note.textContent="Copied. Send it to your friend."}
+     catch{output.focus();output.select();note.textContent="Selected. Use Copy on your keyboard or touch menu."}
+   },"go");
+   const actions=row(copy);
+   if(navigator.share)actions.prepend(button("Share",async()=>{try{await navigator.share({title:"Dose Arcade",text:value})}catch(e){if(e.name!=="AbortError")note.textContent="Use the copy button to share."}}));
+   return el("div","ticket stack",node("b",result?"Send your result":"Invite a friend"),output,actions,note)
+ }
+ function joinBox(id){
+   const f=el("input","sharecode");f.type="text";f.maxLength=512;f.placeholder=id?"Paste your friend’s result":"Paste a code or link";f.setAttribute("aria-label",f.placeholder);
+   const msg=sm("");msg.setAttribute("role","alert");
+   const submit=()=>{
+     const d=decode(f.value);
+     if(!d){msg.textContent="Check the code and make sure you both have the same version.";return}
+     if(id&&(!d.peer||d.id!==id)){msg.textContent="Use a result code from this same round.";return}
+     nav("#prep/duel/"+f.value.trim().split("#prep/duel/").pop().toUpperCase())
+   };
+   f.addEventListener("keydown",ev=>{if(ev.key==="Enter")submit()});
+   return stack(f,row(button(id?"Compare scores":"Open round",submit)),msg)
+ }
+
+ // One-link challenges use existing anonymous authentication, with no team enrollment.
+ // Keep the questions, individual answers and nickname out of the match document.
+ const liveId=id=>id.startsWith("DA2-");
+ const remotePath=id=>"/friend_duels/"+id;
+ const stringField=stringValue=>({stringValue}),intField=v=>({integerValue:String(v)});
+ const liveVersion=()=>/^https?:$/.test(location.protocol);
+ const pendingRooms=new Map();
+ let liveEpoch=0,watchTask=null,watchWake=null;
+ function detachRoom(){liveEpoch++;clearTimeout(watchTask);watchWake=null}
+ function resumeRoom(){if(!document.hidden&&watchWake)watchWake()}
+ window.addEventListener("online",resumeRoom);
+ document.addEventListener("visibilitychange",resumeRoom);
+ window.addEventListener("pageshow",resumeRoom);
+ function liveError(e){
+   if(!navigator.onLine)return "You’re offline. Reconnect and try again.";
+   if(e.status===403||e.status===404)return "This invitation is full, expired or unavailable. Open it in the browser you first used.";
+   if(e.status===429)return "The match service is busy. Try again in a minute.";
+   return "Couldn’t reach the match. Check your connection and retry."
+ }
+ function matchWrite(id,fields,version){
+   const w={update:{name:firebaseDocuments+remotePath(id),fields},currentDocument:version?{updateTime:version}:{exists:false}};
+   if(version)w.updateMask={fieldPaths:Object.keys(fields)};
+   else w.updateTransforms=[{fieldPath:"created",setToServerValue:"REQUEST_TIME"}];
+   return firestoreRequest(":commit",{method:"POST",body:{writes:[w]}})
+ }
+ function invitation(n){
+   const random=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+   return sign("DA2-"+fingerprint+"-"+n+"-"+random)
+ }
+ const remembered=read("friend-recent-v2");
+ let rooms=Array.isArray(remembered)?remembered.filter(x=>typeof x==="string"&&liveId(x)&&decode(x)).slice(0,12):[];
+ function recent(id){
+   rooms=[id,...rooms.filter(v=>v!==id)].slice(0,12);
+   save("friend-recent-v2",rooms)
+ }
+ function liveLobby(error){
+   const epoch=liveEpoch;
+   const copy=sm("Both players get the same questions. Scores appear here when both finish.");
+   const status=p("","dim");status.setAttribute("role","status");
+   const sizes=[5,10].map(n=>button(n+" questions · "+n+" min",()=>create(n),n===5?"go":""));
+   let busy=false;
+   async function create(n){
+     if(busy)return;
+     busy=true;sizes.forEach(b=>b.disabled=true);status.textContent="Setting up your private round…";
+     const id=invitation(n);
+     try{
+       const {uid}=await authenticateChampionship();
+       if(epoch!==liveEpoch)return;
+       await matchWrite(id,{host:stringField(uid),guest:stringField(""),n:intField(n),hScore:intField(-1),hTime:intField(-1),gScore:intField(-1),gTime:intField(-1)});
+       recent(id);
+       if(epoch===liveEpoch)nav("#prep/duel/"+id)
+     }catch(e){
+       if(epoch!==liveEpoch)return;
+       status.textContent=e.status===403?"Automatic matches are unavailable right now. Try again later or choose a practice set.":liveError(e);
+       busy=false;sizes.forEach(b=>b.disabled=false)
+     }
+   }
+   const body=[p("One link. Two players.","stem"),copy,el("div","ticket stack",heading("Choose a round"),row(...sizes),sm("Send the link privately. Your own timer starts when you press Start. Links work for 48 hours.")),status];
+   if(error)body.unshift(p("Check the link or ask for a new challenge.","note bad"));
+   const all=[...new Set([...rooms,...duels.map(m=>m.id)])].filter(x=>decode(x)).slice(0,6);
+   if(all.length){
+     body.push(heading("Recent rounds"));
+     for(const id of all){
+       const m=duels.find(d=>d.id===id);
+       body.push(link("Round "+id.split("-")[3].slice(0,6)+" · "+(m?.end?m.peer?"Compare":"Results":m?"Resume":"Open"),"#prep/duel/"+id))
+     }
+   }
+   body.push(sm("Friendly play only. Your anonymous player ID, round status, score and time sync online. Individual answers stay in this browser. No team points."),link("Quick practice","#prep/quick"));
+   display("Challenge a friend",...body)
+ }
+ async function getSeat(id,join=false){
+   const {uid}=await authenticateChampionship();
+   for(let tries=0;tries<3;tries++){
+     const doc=await firestoreRequest(remotePath(id)),f=doc.fields;
+     if(Number(f.n.integerValue)!==decode(id).n)throw new Error("Round mismatch");
+     const seat=f.host.stringValue===uid?"h":f.guest.stringValue===uid?"g":null;
+     if(seat)return {seat,doc};
+     if(f.guest.stringValue)throw Object.assign(new Error("Full"),{status:403});
+     if(!join)return {seat:null,doc};
+     try{await matchWrite(id,{guest:stringField(uid)},doc.updateTime);return {seat:"g",doc}}
+     catch(e){if(![400,409,412].includes(e.status))throw e}
+   }
+   throw new Error("Try again")
+ }
+ function openLive(id,n){
+   const epoch=liveEpoch;
+   const status=p("Opening your match…","dim");
+   status.setAttribute("role","status");
+   const body=stack(status);
+   display("Friend challenge",p(n+" questions · "+n+" min · "+id.split("-")[3].slice(0,6),"chip"),body,link("All challenges","#prep/duel"));
+   function fail(e){body.replaceChildren(p(liveError(e),"note bad"),button("Try again",()=>duelScreen(id)))}
+   async function open(){
+     try{
+       const {seat,doc}=await getSeat(id);
+       if(epoch!==liveEpoch)return;
+       const f=doc.fields;
+       if(seat&&Number(f[seat+"Score"].integerValue)>=0){
+         const score=Number(f[seat+"Score"].integerValue),seconds=Number(f[seat+"Time"].integerValue);
+         const m={id,end:Date.now(),start:Date.now()-seconds*1000,a:[],published:true,summary:{score,seconds}};
+         storeMatch(m);duelScreen(id);return
+       }
+       const intro=seat==="h"?[inviteBox(id),sm(f.guest.stringValue?"Your friend has joined.":"Waiting for a friend. You can start now.")]:[p("Your friend invited you to play. This link has one guest spot.","note")];
+       const start=button(seat?"Start my timer":"Join & start",async()=>{
+         if(start.disabled)return;start.disabled=true;start.textContent="Joining…";
+         try{
+           if(!seat)await getSeat(id,true);
+           if(epoch!==liveEpoch)return;
+           recent(id);
+           if(!duels.some(x=>x.id===id))storeMatch({id,a:[],start:Date.now(),host:seat==="h"});
+           beep("launch");duelScreen(id)
+         }catch(e){if(epoch===liveEpoch)fail(e)}
+       },"go");
+       body.replaceChildren(...intro,start,sm("You each start your own clock. Answers lock on submission and the clock continues if you leave. Return here in this browser for automatic results."),sm("Only the two players can compare. Anonymous IDs, score, status and time sync online. No leaderboard points."))
+     }catch(e){if(epoch===liveEpoch)fail(e)}
+   }
+   open()
+ }
+ function compareLive(m,n,score,seconds){
+   const epoch=liveEpoch;
+   const box=el("div","ticket stack");box.setAttribute("aria-live","polite");
+   const label=heading("Saving your result…"),status=sm("Your answers are saved on this device.");
+   const retry=button("Refresh",()=>poll());
+   const tools=row(retry);box.append(label,status,tools);
+   let inFlight=false,checks=0;
+   function show(){
+     const other=m.peer;
+     label.textContent=other.score===score?"It’s a draw":score>other.score?"You win!":"Your friend wins";
+     status.textContent="Accuracy decides the match. Time is for comparison only.";
+     const player=(name,s,t,cls)=>el("div","stack",node("b",name,"dim"),node("strong",s+" / "+n,cls),bar(s,0,n),sm(Math.floor(t/60)+"m "+t%60+"s"));
+     box.replaceChildren(label,el("div","duel-scores",player("You",score,seconds,"right"),player("Friend",other.score,other.seconds,"cyan")),status,link("Play another round","#prep/duel","go"))
+   }
+   if(m.peer){show();return box}
+   async function poll(){
+     if(epoch!==liveEpoch||inFlight||document.hidden||m.peer)return;
+     clearTimeout(watchTask);inFlight=true;retry.disabled=true;
+     let delay=0;
+     try{
+       if(!navigator.onLine)throw new Error("offline");
+       const {doc,seat}=await getSeat(m.id);
+       if(!seat)throw Object.assign(new Error("Different player"),{status:403});
+       const f=doc.fields,other=seat==="h"?"g":"h";
+       const mine=Number(f[seat+"Score"].integerValue);
+       if(mine<0)await matchWrite(m.id,{[seat+"Score"]:intField(score),[seat+"Time"]:intField(seconds)},doc.updateTime);
+       else if(mine!==score||Number(f[seat+"Time"].integerValue)!==seconds){
+         m.summary={score:mine,seconds:Number(f[seat+"Time"].integerValue)};m.published=true;storeMatch(m);
+         if(epoch===liveEpoch)duelScreen(m.id);
+         return
+       }
+       m.published=true;
+       if(Number(f[other+"Score"].integerValue)>=0)m.peer={score:Number(f[other+"Score"].integerValue),seconds:Number(f[other+"Time"].integerValue)};
+       storeMatch(m);
+       if(epoch!==liveEpoch)return;
+       if(m.peer){show();beep("done");if(score>m.peer.score)celebrate();return}
+       label.textContent=f.guest.stringValue?"Waiting for your friend to finish":"Waiting for your friend to join";
+       status.textContent="Result saved. This screen updates automatically. You can also come back to Recent rounds.";
+       delay=checks<6?6000:checks<18?15000:checks<40?30000:120000;
+       checks++
+     }catch(e){
+       if(epoch!==liveEpoch)return;
+       label.textContent=m.published?"Your score was submitted":"Result saved on this device";
+       if([403,404].includes(e.status)){status.textContent=liveError(e)}
+       else{delay=[400,409,412].includes(e.status)?1200:Math.min(60000,4000*2**Math.min(4,checks++));status.textContent="Reconnecting automatically. Keep this page open or return to this round."}
+     }finally{
+       inFlight=false;retry.disabled=false;
+       if(epoch===liveEpoch&&delay&&!m.peer)watchTask=setTimeout(poll,delay)
+     }
+   }
+   watchWake=poll;void poll();return box
+ }
+
+
+ function lobby(error){
+   if(liveVersion())return liveLobby(error);
+   const content=[p("Play separately with the same questions, order and time limit. Compare by swapping result codes.","muted")];
+   if(error)content.push(p("Invalid code or different question bank. Ask your friend for a fresh invite.","note bad"));
+   function make(n){const key=crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().padStart(7,"0");nav("#prep/duel/"+sign("DA1-"+fingerprint+"-"+n+"-"+key))}
+   content.push(heading("Create a round"),row(button("5 questions · 5 min",()=>make(5),"go"),button("10 questions · 10 min",()=>make(10))),heading("Join or compare"),joinBox());
+   const recent=duels.filter(x=>decode(x.id)).slice(0,5);
+   if(recent.length)content.push(heading("Recent rounds"),...recent.map(m=>link(m.id.split("-")[3]+" · "+(m.end?"Results":Date.now()>=m.start+decode(m.id).n*60000?"Time’s up":"Resume"),"#prep/duel/"+m.id)));
+   content.push(sm("No account or leaderboard points. Each code is for a friendly comparison and can’t verify who played."));
+   display("Challenge a friend",...content)
+ }
+ function duelScreen(code){
+   detachRoom();clearTimeout(duelClock);duelVisible=null;
+   if(!code)return lobby();
+   const d=decode(code);if(!d)return lobby(true);
+   const {id,n,peer}=d,qs=deal(id);
+   let m=duels.find(x=>x.id===id);
+   if(!m&&liveId(id))return openLive(id,n);
+   if(!m){
+     const start=button("Start my timer",()=>{
+       if(duels.some(x=>x.id===id))return duelScreen(code);
+       const m={id,start:Date.now(),a:[],peer};storeMatch(m);beep("launch");duelScreen(code)
+     },"go");
+     display("Round "+id.split("-")[3],p(n+" questions · "+n+" minutes","chip"),inviteBox(id),p("Your clock starts only when you press Start and continues if you leave. Each answer locks. Review appears after the round.","note"),row(start,link("Other rounds","#prep/duel")));return
+   }
+   if(peer){m.peer=peer;storeMatch(m)}
+   const limit=m.start+n*60000, score=()=>qs.filter((q,i)=>q.key===m.a[i]).length;
+   if(!m.end&&(Date.now()>=limit||m.a.length===n)){
+     m.end=Math.min(limit,Date.now());storeMatch(m);beep("done");celebrate()
+   }
+   if(m.end){
+     const seconds=m.summary?m.summary.seconds:Math.max(0,Math.min(n*60,Math.round((m.end-m.start)/1000)));
+     if(liveId(id)){
+       const mine=m.summary?m.summary.score:score();
+       const info=[p("Round "+id.split("-")[3].slice(0,6)+" · "+seconds+" seconds","chip"),scoreBlock(mine,n,m.summary?0:n-m.a.length),compareLive(m,n,mine,seconds)];
+       if(m.host&&!m.peer)info.push(inviteBox(id));
+       info.push(link("Recent rounds","#prep/duel"));
+       if(!m.summary){
+         info.push(heading("Review your round"));
+         qs.forEach((q,i)=>info.push(el("details","item",node("summary",(i+1)+" · "+q.topic+" · "+(!m.a[i]?"Unanswered":q.key===m.a[i]?"Correct":"Incorrect")),stack(p(q.q),p(m.a[i]?"Your choice: "+q.opts["ABC".indexOf(m.a[i])]:"No choice"),p("Best answer: "+q.opts["ABC".indexOf(q.key)],"right"),clue(q.c)))));
+       }
+       display("Challenge results",...info);return
+     }
+     const result=sign(id+"-R"+score()+"-"+seconds);
+     const info=[p("Round "+id.split("-")[3]+" · "+seconds+" seconds","chip"),scoreBlock(score(),n,n-m.a.length)];
+     if(m.peer){
+       const x=m.peer;
+       info.push(el("div","stack ticket",heading(x.score===score()?"Draw":x.score>score()?"Your friend leads":"You lead"),row(node("strong","You · "+score()+"/"+n+" · "+seconds+"s","right"),node("strong","Friend · "+x.score+"/"+n+" · "+x.seconds+"s","cyan")),sm("Accuracy decides the match. Time is shown for context.")))
+     }
+     info.push(inviteBox(result,true),joinBox(id),link("Another challenge","#prep/duel"),heading("Review your round"));
+     qs.forEach((q,i)=>info.push(el("details","item",node("summary",(i+1)+" · "+q.topic+" · "+(!m.a[i]?"Unanswered":q.key===m.a[i]?"Correct":"Incorrect")),stack(p(q.q),p(m.a[i]?"Your choice: "+q.opts["ABC".indexOf(m.a[i])]:"No choice"),p("Best answer: "+q.opts["ABC".indexOf(q.key)],"right"),clue(q.c)))));
+     display("Challenge results",...info);return
+   }
+   const i=m.a.length,q=qs[i],clock=node("b","","chip");clock.setAttribute("role","timer");let picked="";
+   const submit=button(i+1===n?"Finish round":"Lock & continue",()=>{
+     if(duelVisible!==code||m.end||m.a.length!==i||!picked)return;
+     if(Date.now()<limit){m.a.push(picked);storeMatch(m)}duelScreen(code)
+   },"go");submit.disabled=true;
+   const opts=choices(q,null,(a,list)=>{selectOption(a,list);picked=a;submit.disabled=false});
+   display("Question "+(i+1)+" of "+n,el("div","row spread",p("Round "+id.split("-")[3].slice(0,6),"chip"),clock),bar(i,0,n),p(q.q,"stem"),opts,row(submit));
+   duelVisible=code;
+   function tick(){
+     if(duelVisible!==code)return;
+     const left=Math.ceil((limit-Date.now())/1000);
+     if(left<=0){duelScreen(code);return}
+     clock.textContent="Time left "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");clock.style.color=left<=30?"#ffb793":"var(--cool)";
+     duelClock=setTimeout(tick,Math.max(20,limit-Date.now()-(left-1)*1000+10))
+   }tick()
+ }
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&duelVisible){const m=duels.find(x=>x.id===decode(duelVisible).id);if(m&&Date.now()>=m.start+decode(m.id).n*60000)duelScreen(duelVisible)}});
+
+// Independent, optional practice pairs. Keep them out of the 84-item assessment and research records.
+ const pairs=[
+ {id:"fn-1",title:"The next blood count",from:"Hematology",base:"An adult receiving chemotherapy has a single oral temperature of 38.4°C. ANC is 720 cells/µL. No further decline is expected.",ask:"Does the ANC meet the neutropenia criterion for febrile neutropenia?",
+ opts:["Yes, the criterion is met.","No, the criterion is not met."],a:1,b:0,change:"The trend is revised. ANC is now expected to fall to 430 cells/µL within 24 hours.",why:"Initially, 720 with no expected decline does not meet the criterion. A fall below 500 within 48 hours is also included in the definition. This question only tests the definition.",source:"IDSA · Fever and neutropenia",url:"https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"},
+ {id:"uti-5",title:"The procedure list",from:"Urology",base:"A nonpregnant adult has asymptomatic bacteriuria. Ureteroscopy with laser lithotripsy is scheduled. There are no other indications for treatment.",ask:"Does the planned procedure warrant treatment of the bacteriuria?",opts:["Yes, treat for this procedure.","No, the procedure alone does not warrant treatment."],a:0,b:1,change:"The procedure is changed to an uncomplicated diagnostic cystoscopy without biopsy or expected mucosal injury.",why:"Ureteroscopy with lithotripsy can injure mucosa. The revised diagnostic procedure is low risk for mucosal injury, so this indication no longer applies.",source:"IDSA · Asymptomatic bacteriuria, section XIII",url:"https://www.idsociety.org/practice-guideline/asymptomatic-bacteriuria/"},
+ {id:"cap-aspiration",title:"A second look at imaging",from:"Radiology",base:"An adult with community-acquired pneumonia is admitted after a suspected aspiration event. Neither an abscess nor empyema is suspected.",ask:"Is there a specific reason to consider additional anaerobic coverage beyond standard CAP treatment?",opts:["No, routine extra coverage is not indicated.","Yes, a complication warrants considering it."],a:0,b:1,change:"The radiologist now suspects a lung abscess on the scan.",why:"Suspected aspiration by itself does not routinely call for added anaerobic coverage. A suspected abscess or empyema is the exception to consider.",source:"ATS / IDSA · CAP, question 10",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/"},
+ {id:"ie-dental-prophylaxis",title:"A change at the dental clinic",from:"Dental clinic",base:"An adult with a prosthetic cardiac valve is booked for a dental extraction involving gingival tissue.",ask:"Is infective endocarditis prophylaxis reasonable for this procedure?",opts:["No, this procedure does not qualify.","Yes, both the heart condition and the procedure qualify."],a:1,b:0,change:"Instead of extraction, the patient will have dental radiographs only.",why:"The prosthetic valve still matters. An extraction involves gingival tissue, while routine dental radiographs do not meet the procedural criterion.",source:"American Heart Association · Endocarditis prevention",url:"https://www.heart.org/-/media/files/health-topics/infective%20endocarditis/infective-endocarditis-wallet-card.pdf"},
+ {id:"surg-2",title:"An updated operating room log",from:"Operating room",base:"An adult with normal renal function is in ongoing surgery. Cefazolin prophylaxis started two hours ago. Estimated blood loss is 300 mL.",ask:"Does blood loss alone justify early redosing now?",opts:["Yes, the blood loss criterion is met.","No, blood loss is below the threshold."],a:1,b:0,change:"The corrected estimate is 1,800 mL. Only two hours have elapsed.",why:"The revised estimate exceeds 1,500 mL. Excessive blood loss is a reason to redose independently of the usual time interval during ongoing surgery.",source:"SHEA · Surgical site infection prevention, 2022 update",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10867741/"},
+ {id:"cdi-2",title:"Before ordering a test",from:"Ward nurse",base:"A stable adult recently took antibiotics. No laxatives were used. There are four new, unexplained unformed stools in 24 hours, with no ileus or other severe features.",ask:"Does this patient meet the usual stool-frequency criterion for C. difficile testing?",opts:["Yes, the frequency criterion is met.","No, the reported number is below the usual threshold."],a:0,b:0,change:"The stool chart is corrected to three unformed stools in 24 hours. Everything else is unchanged.",why:"Three still meets the usual threshold of at least three new, unexplained unformed stools within 24 hours. Eligibility for testing does not establish the diagnosis.",source:"IDSA / SHEA · CDI diagnosis, section VI",url:"https://www.idsociety.org/practice-guideline/clostridium-difficile/"}
+ ];
+ const completedPairs=new Set((()=>{const a=read("pair-progress");return Array.isArray(a)?a.filter(id=>pairs.some(x=>x.id===id)):[]})());
+ function pairMenu(){
+   const list=stack();
+   for(const x of pairs){
+     const l=link("","#prep/whatif/"+x.id,"pair-card");
+     l.append(el("div","",node("b",x.title),sm(bank.get(x.id).topic)),node("span",completedPairs.has(x.id)?"Reviewed ✓":"Play →","chip"));list.append(l)
+   }
+   display("What if?",p("Make a decision. Change one detail. Decide again.","stem"),sm("Six optional practice cases · "+completedPairs.size+" reviewed · No exam points"),list,
+     link("Surprise clinical event","#prep/whatif/event"),sm("Fictional learning cases. Open the reference after each case to check the reasoning. Faculty review pending."))
+ }
+ function pairLink(id){
+   if(!pairs.some(x=>x.id===id))return null;
+   return link("What if? Change one detail →","#prep/whatif/"+id,"case-next")
+ }
+ function eventRound(x,back){
+   x=x||shuffle(pairs.filter(p=>!completedPairs.has(p.id)))[0]||shuffle(pairs)[0];
+   branch(x,true,back)
+ }
+ function branch(x,event=false,back=null){
+   if(!x)return pairMenu();
+   const title=event?"Clinical event":"What if?";
+   const tag=event?"Incoming update · "+x.from:"What if one detail changes?";
+   function step(first){
+     const second=first!==undefined;
+     const info=[p(x.title+" · "+(second?"2 / 2":"1 / 2"),"chip"),p(x.base,"stem")];
+     if(second){
+       info.push(sm("Your first decision: "+x.opts[first]),el("div","note alertin",node("strong",tag),p(x.change)));
+       signal("alert");juice.vibrate([18,35,18])
+     }
+     info.push(p(x.ask,"stem"));
+     let choice=-1;
+     const action=button(second?"Compare decisions":"Lock first decision",()=>{
+       if(choice<0)return;
+       if(second)finish(first,choice);else step(choice)
+     },"go");action.disabled=true;
+     const pick=choices({opts:x.opts},null,(a,list)=>{choice="AB".indexOf(a);selectOption(a,list);action.disabled=false});
+     display(title,...info,pick,row(action,back?button("Skip event",back):link("All cases","#prep/whatif")),sm("Fictional practice · Separate from your scores"))
+   }
+   function finish(a,b){
+     completedPairs.add(x.id);save("pair-progress",Array.from(completedPairs));
+     const ok=a===x.a&&b===x.b;beep(ok?"yes":"mark");
+     const result=(label,answer,key)=>el("div","item",node("strong",label+(answer===key?" · Correct":" · Revisit"),answer===key?"right":"wrong"),p("Your choice: "+x.opts[answer]),...(answer===key?[]:[p("Best answer: "+x.opts[key],"right")]));
+     const src=link(x.source,x.url);src.target="_blank";src.rel="noopener noreferrer";
+     const actions=back?row(button("Continue practice →",back,"go")):row(link("All cases","#prep/whatif"),button("Try again",()=>step()),link("Next case →","#prep/whatif/"+pairs[(pairs.indexOf(x)+1)%pairs.length].id,"go"));
+     display(x.a===x.b?"The decision stays the same":"The decision changes",p(x.base),result("Initial decision",a,x.a),p(x.change,"note"),result("After the update",b,x.b),heading("Decisive clue"),p(x.why),actions,src,sm("For study only · Faculty review pending"))
+   }
+   step()
+ }
+ function celebrate(){
+   if(reducedMotion.matches||studyFocus)return;
+   const fx=byId("da-finale");fx.replaceChildren();
+   for(let i=0;i<30;i++){
+     const s=el("i","");s.style.left=(3+(i*37)%94)+"%";s.style.animationDelay=((i*17)%47)/100+"s";s.style.background=["#e8dcff","#8ce5ed","#c8fa96","#ffda88"][i%4];fx.append(s)
+   }
+   clearTimeout(celebrate.task);celebrate.task=setTimeout(()=>fx.replaceChildren(),2200)
+ }
+
+
+ function enter(type,sub,arg){
+   detachRoom();clearTimeout(duelClock);duelVisible=null;
+   load();if(finished())archive();timer();updateHub();
+   view.hidden=true;mockMode=null;
+   const plain=type==="prep"&&!!sub||type==="mock";
+   if(!plain)return false;
+   if(type==="mock"&&running()&&exam.mode==="active"){
+     mockMode="active";return false
+   }
+   view.hidden=false;
+   if(type==="mock"){
+     mockMode="classic";
+     if(finished())report();else if(!exam){if(["active","classic"].includes(sub))sessionMode=sub;setup()}else if(exam.mode==="legacy")continueOld();else classic()
+   }else if(sub==="duel")duelScreen(arg);
+   else if(sub==="map")mapView();
+   else if(sub==="whatif"){if(arg==="event")eventRound();else if(arg)branch(pairs.find(x=>x.id===arg));else pairMenu()}
+   else if(sub==="quick")quickSetup();else if(sub==="history")historyView();else if(sub==="topics")weakness();else if(sub==="run")practice();else reviewList(arg);
+   return true
+ }
+ window.addEventListener("storage",e=>{if(e.key==="dose-arcade:"+shelf){state={marks:{},guesses:{},miss:{},repeats:{},history:[],quick:null};syncShelf();if(!view.hidden||!byId("home").hidden)route();else if(currentCase)toggleMain()}if(e.key==="dose-arcade:"+key&&stored&&readPreference(key)!==cache)route()});
+ return {enter,toggleMain,lectureFeedback,saveActive,celebrate,quiet:()=>!view.hidden};
+})();
 byId("mock-continue").addEventListener("click",()=>route());
 function renderMockVerdict(item,chosen){
   phase="review";
@@ -16128,17 +17003,14 @@ function route(){
   roundToken++;
   cancelMotion();
   const [type,lectureId,roundId]=location.hash.slice(1).split("/");
-  mockMode=type==="mock" && ["active","classic"].includes(lectureId) ? lectureId : null;
-  refreshMockAnswers();
-  if(mockMode && mockDeadline===null && !mockFinished()) {
-    mockDeadline=Date.now()+mockDuration;
-    persistMockAttempt();
+  lecture=null;currentCase=null;review=null;championshipPlaying=false;
+  const usePrep=prep.enter(type,lectureId,roundId);
+  if(usePrep){
+    for(const id of ["home","lecture-menu","game","lecture-cleared","mock-verdict"])byId(id).hidden=true;
+    stopIdle();clearEffects();clearPatientSpeech();byId("case-count").textContent="EXAM PREP";
+    hasNavigated=true;syncArrival();syncAtmosphere();return;
   }
-  updateMockCard();
-  syncMockTimer(true);
-  const mockArena=mockMode==="active" && !mockFinished();
-  const mockPlain=!!mockMode && !mockArena;
-  byId("mock-view").hidden=!mockPlain;
+  const mockArena=mockMode==="active";
   byId("mock-verdict").hidden=true;
   byId("game").classList.toggle("mock-active",mockArena);
   const demo = type === "demo" && lectureId === "aegis-cannon";
@@ -16151,7 +17023,7 @@ function route(){
     type==="lecture" ? lectures.find(item=>item.id===lectureId&&item.cases.length) : null;
   currentCase=demo ? cannonDemo : lecture?.cases.find(item=>item.id===roundId);
   if(mockArena) {
-    const mockRounds=mockItems===lectureMockItems ? lectureMockRounds : mixedMockRounds;
+    const mockRounds=mockRoundsFor(mockItems);
     currentCase=mockRounds[mockAnswers.length];
     lecture={id:"principles-of-antimicrobial-therapy",title:"Mock Exam",cases:mockRounds};
   }
@@ -16169,7 +17041,7 @@ function route(){
   const cleared = reviewFinished ? "review" : lecture && !currentCase && ["cleared-essential","cleared-extra"].includes(roundId) &&
     practiceGroups(lecture)[roundId.slice(8)].length ? roundId.slice(8) : null;
   byId("lecture-cleared").hidden = !cleared;
-  byId("home").hidden=!!lecture || mockPlain;
+  byId("home").hidden=!!lecture;
   weeklyHunt.refresh();
   byId("lecture-menu").hidden=!lecture||!!currentCase||!!cleared;
   byId("game").hidden=!currentCase;
@@ -16184,13 +17056,9 @@ function route(){
   }
   let focusTarget;
   if(mockMode) {
-    byId("round-back").href="#mock";byId("round-back").textContent="‹ Back to Mock Exam";
+    byId("round-back").href="#prep";byId("round-back").textContent="‹ Prep Center";
   }
-  if(mockPlain){
-    showMockClassic();
-    document.title="Dose Arcade · Mock Exam";
-    focusTarget=byId("mock-heading");
-  } else if(currentCase){
+  if(currentCase){
     renderRound();
     if (championshipPlaying) void syncChampionshipScore();
     updateRoundTitle();
@@ -16213,12 +17081,12 @@ function route(){
       focusTarget = byId(showBoard ? "champ-board-title" : "champ-title");
       if (championshipConfigured) void syncChampionshipScore();
     } else {
-      focusTarget = type === "mock" ? byId("mock-card-title") : type === "hangar" ? byId("picker-title") : document.querySelector(".welcome h2");
+      focusTarget = type === "prep" ? byId("prep-title") : type === "directory" ? byId("course-directory") : type === "hangar" ? byId("picker-title") : document.querySelector(".welcome h2");
     }
   }
   window.scrollTo({top:0,behavior:"instant"});
   if(hasNavigated) focusHeading(focusTarget);
-  if ((type === "mock" && !mockMode) || type === "hangar" || (inChampionship && !championshipPlaying)) focusTarget.scrollIntoView({block:"start"});
+  if (["prep","directory"].includes(type) || type === "hangar" || (inChampionship && !championshipPlaying)) (type==="prep"?byId("prep-hub"):focusTarget).scrollIntoView({block:"start"});
   if (inChampionship && teamFromInvite) {
     if (!byId("champ-join").hidden) {
       byId("champ-team").value = teamFromInvite;
@@ -17039,7 +17907,7 @@ const storyLecture = lectures.find(item=>practiceGroups(item).essential.length);
 storyPatientRound = practiceGroups(storyLecture).essential[0].id;
 byId("story-play").href = lectureLink(storyLecture,practiceGroups(storyLecture).essential[0]);
 route();
-if (["","#home","#library"].includes(location.hash) && readPreference("asgard-intro") !== "seen") startStory();
+if (!studyFocus && ["","#home","#library"].includes(location.hash) && readPreference("asgard-intro") !== "seen") startStory();
 </script>
 </body>
 </html>
