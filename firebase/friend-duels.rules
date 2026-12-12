@@ -1,0 +1,36 @@
+    // Dose Arcade: add inside match /databases/{database}/documents.
+    // Only a direct invitation can be opened. No collection listing.
+    match /friend_duels/{round} {
+      function signedIn() {
+        return request.auth != null && round.matches('^DA2-[A-Z0-9]{5}-(5|10)-[A-F0-9]{32}-[A-Z0-9]{3}$');
+      }
+      function active() {
+        return request.time < resource.data.created + duration.value(48, 'h');
+      }
+      function validNew() {
+        let m = request.resource.data;
+        return m.keys().hasOnly(['host','guest','n','created','hScore','hTime','gScore','gTime'])
+          && m.host == request.auth.uid && m.guest == '' && m.created == request.time
+          && m.n is int && m.n in [5,10]
+          && ((m.n == 5 && round.matches('^DA2-[A-Z0-9]{5}-5-.*$')) ||
+              (m.n == 10 && round.matches('^DA2-[A-Z0-9]{5}-10-.*$')))
+          && m.hScore == -1 && m.hTime == -1 && m.gScore == -1 && m.gTime == -1;
+      }
+      function mayJoin() {
+        return resource.data.guest == '' && request.auth.uid != resource.data.host
+          && request.resource.data.guest == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['guest']);
+      }
+      function result(owner, score, elapsed) {
+        let after = request.resource.data;
+        return resource.data[owner] == request.auth.uid && resource.data[score] == -1
+          && after.diff(resource.data).affectedKeys().hasOnly([score,elapsed])
+          && after[score] is int && after[score] >= 0 && after[score] <= resource.data.n
+          && after[elapsed] is int && after[elapsed] >= 0 && after[elapsed] <= resource.data.n * 60;
+      }
+      allow create: if signedIn() && validNew();
+      allow get: if signedIn() && active() && (resource.data.guest == '' ||
+        request.auth.uid in [resource.data.host,resource.data.guest]);
+      allow update: if signedIn() && active() && (mayJoin()
+        || result('host','hScore','hTime') || result('guest','gScore','gTime'));
+    }
