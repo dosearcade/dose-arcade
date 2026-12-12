@@ -16625,7 +16625,7 @@ const prep=(()=>{
    const online=/^https?:$/.test(location.protocol) && !/^(localhost|127[.]0[.]0[.]1|\[::1\])$/.test(location.hostname);
    const value=online?location.href.split(/[?#]/)[0]+"#prep/duel/"+code:code;
    const output=el("input","sharecode");output.readOnly=true;output.value=value;output.setAttribute("aria-label",result?"Result code or link":"Challenge code or link");output.onclick=()=>output.select();
-   const note=sm(liveId(code)?"Send this link once to one friend. Both scores appear automatically.":online?"Your friend can open this link.":"Both players need this version of the file. Paste the code into Challenge a friend.");
+   const note=sm(liveId(code)?"Send this private link to one friend. Results sync automatically for 48 hours.":online?(result?"Send this link to your friend. Open their result link in this browser to compare.":"Send the invite now, or play first and share your score link. Your friend can start from either link."):"Both players need this version of the file. Paste the code into Challenge a friend.");
    note.setAttribute("role","status");
    const copy=button("Copy "+(result?"result":"link"),async()=>{
      try{await navigator.clipboard.writeText(value);note.textContent="Copied. Send it to your friend."}
@@ -16654,7 +16654,11 @@ const prep=(()=>{
  const remotePath=id=>"/friend_duels/"+id;
  const stringField=stringValue=>({stringValue}),intField=v=>({integerValue:String(v)});
  const liveVersion=()=>/^https?:$/.test(location.protocol);
- const pendingRooms=new Map();
+ function linkRound(n){
+   const seed=crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().padStart(7,"0");
+   const id=sign("DA1-"+fingerprint+"-"+n+"-"+seed);
+   recent(id);nav("#prep/duel/"+id)
+ }
  let liveEpoch=0,watchTask=null,watchWake=null;
  function detachRoom(){liveEpoch++;clearTimeout(watchTask);watchWake=null}
  function resumeRoom(){if(!document.hidden&&watchWake)watchWake()}
@@ -16678,14 +16682,14 @@ const prep=(()=>{
    return sign("DA2-"+fingerprint+"-"+n+"-"+random)
  }
  const remembered=read("friend-recent-v2");
- let rooms=Array.isArray(remembered)?remembered.filter(x=>typeof x==="string"&&liveId(x)&&decode(x)).slice(0,12):[];
+ let rooms=Array.isArray(remembered)?remembered.filter(x=>typeof x==="string"&&decode(x)).slice(0,12):[];
  function recent(id){
    rooms=[id,...rooms.filter(v=>v!==id)].slice(0,12);
    save("friend-recent-v2",rooms)
  }
  function liveLobby(error){
    const epoch=liveEpoch;
-   const copy=sm("Both players get the same questions. Scores appear here when both finish.");
+   const copy=sm("Choose a round and send the link. You each get the same questions and your own timer.");
    const status=p("","dim");status.setAttribute("role","status");
    const sizes=[5,10].map(n=>button(n+" questions · "+n+" min",()=>create(n),n===5?"go":""));
    let busy=false;
@@ -16693,19 +16697,23 @@ const prep=(()=>{
      if(busy)return;
      busy=true;sizes.forEach(b=>b.disabled=true);status.textContent="Setting up your private round…";
      const id=invitation(n);
+     let fallback=false;
+     const useLink=()=>{
+       if(epoch!==liveEpoch||fallback)return;
+       fallback=true;linkRound(n)
+     };
+     if(!navigator.onLine)return useLink();
+     const deadline=setTimeout(useLink,5000);
      try{
        const {uid}=await authenticateChampionship();
-       if(epoch!==liveEpoch)return;
+       if(epoch!==liveEpoch||fallback)return;
        await matchWrite(id,{host:stringField(uid),guest:stringField(""),n:intField(n),hScore:intField(-1),hTime:intField(-1),gScore:intField(-1),gTime:intField(-1)});
+       if(fallback)return;
        recent(id);
        if(epoch===liveEpoch)nav("#prep/duel/"+id)
-     }catch(e){
-       if(epoch!==liveEpoch)return;
-       status.textContent=e.status===403?"Automatic matches are unavailable right now. Try again later or choose a practice set.":liveError(e);
-       busy=false;sizes.forEach(b=>b.disabled=false)
-     }
+     }catch(e){useLink()}finally{clearTimeout(deadline)}
    }
-   const body=[p("One link. Two players.","stem"),copy,el("div","ticket stack",heading("Choose a round"),row(...sizes),sm("Send the link privately. Your own timer starts when you press Start. Links work for 48 hours.")),status];
+   const body=[p("Ready to play?","stem"),copy,el("div","ticket stack",heading("Choose a round"),row(...sizes),sm("Your timer starts only when you press Start.")),status];
    if(error)body.unshift(p("Check the link or ask for a new challenge.","note bad"));
    const all=[...new Set([...rooms,...duels.map(m=>m.id)])].filter(x=>decode(x)).slice(0,6);
    if(all.length){
@@ -16715,7 +16723,7 @@ const prep=(()=>{
        body.push(link("Round "+id.split("-")[3].slice(0,6)+" · "+(m?.end?m.peer?"Compare":"Results":m?"Resume":"Open"),"#prep/duel/"+id))
      }
    }
-   body.push(sm("Friendly play only. Your anonymous player ID, round status, score and time sync online. Individual answers stay in this browser. No team points."),link("Quick practice","#prep/quick"));
+   body.push(sm("When sync is available, anonymous IDs, status, scores and time are saved online for comparison. Otherwise, share results by link. Answers stay on this device. No team points."),link("Quick practice","#prep/quick"));
    display("Challenge a friend",...body)
  }
  async function getSeat(id,join=false){
@@ -16823,7 +16831,7 @@ const prep=(()=>{
    if(liveVersion())return liveLobby(error);
    const content=[p("Play separately with the same questions, order and time limit. Compare by swapping result codes.","muted")];
    if(error)content.push(p("Invalid code or different question bank. Ask your friend for a fresh invite.","note bad"));
-   function make(n){const key=crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().padStart(7,"0");nav("#prep/duel/"+sign("DA1-"+fingerprint+"-"+n+"-"+key))}
+   const make=linkRound;
    content.push(heading("Create a round"),row(button("5 questions · 5 min",()=>make(5),"go"),button("10 questions · 10 min",()=>make(10))),heading("Join or compare"),joinBox());
    const recent=duels.filter(x=>decode(x.id)).slice(0,5);
    if(recent.length)content.push(heading("Recent rounds"),...recent.map(m=>link(m.id.split("-")[3]+" · "+(m.end?"Results":Date.now()>=m.start+decode(m.id).n*60000?"Time’s up":"Resume"),"#prep/duel/"+m.id)));
@@ -16842,9 +16850,9 @@ const prep=(()=>{
        if(duels.some(x=>x.id===id))return duelScreen(code);
        const m={id,start:Date.now(),a:[],peer};storeMatch(m);beep("launch");duelScreen(code)
      },"go");
-     display("Round "+id.split("-")[3],p(n+" questions · "+n+" minutes","chip"),inviteBox(id),p("Your clock starts only when you press Start and continues if you leave. Each answer locks. Review appears after the round.","note"),row(start,link("Other rounds","#prep/duel")));return
+     display("Round "+id.split("-")[3],p(n+" questions · "+n+" minutes","chip"),...(liveVersion()?[peer?p("Your friend finished! Play now to reveal how you compare.","note"):inviteBox(id),sm("This round uses result links. After playing, send your result back so you can both compare.")]:[inviteBox(id)]),p("Your clock starts only when you press Start and continues if you leave. Each answer locks. Review appears after the round.","note"),row(start,link("Other rounds","#prep/duel")));return
    }
-   if(peer){m.peer=peer;storeMatch(m)}
+   if(peer&&!m.peer){m.peer=peer;storeMatch(m)}
    const limit=m.start+n*60000, score=()=>qs.filter((q,i)=>q.key===m.a[i]).length;
    if(!m.end&&(Date.now()>=limit||m.a.length===n)){
      m.end=Math.min(limit,Date.now());storeMatch(m);beep("done");celebrate()
@@ -16868,7 +16876,7 @@ const prep=(()=>{
        const x=m.peer;
        info.push(el("div","stack ticket",heading(x.score===score()?"Draw":x.score>score()?"Your friend leads":"You lead"),row(node("strong","You · "+score()+"/"+n+" · "+seconds+"s","right"),node("strong","Friend · "+x.score+"/"+n+" · "+x.seconds+"s","cyan")),sm("Accuracy decides the match. Time is shown for context.")))
      }
-     info.push(inviteBox(result,true),joinBox(id),link("Another challenge","#prep/duel"),heading("Review your round"));
+     info.push(inviteBox(result,true),...(liveVersion()?[]:[joinBox(id)]),link("Another challenge","#prep/duel"),heading("Review your round"));
      qs.forEach((q,i)=>info.push(el("details","item",node("summary",(i+1)+" · "+q.topic+" · "+(!m.a[i]?"Unanswered":q.key===m.a[i]?"Correct":"Incorrect")),stack(p(q.q),p(m.a[i]?"Your choice: "+q.opts["ABC".indexOf(m.a[i])]:"No choice"),p("Best answer: "+q.opts["ABC".indexOf(q.key)],"right"),clue(q.c)))));
      display("Challenge results",...info);return
    }
