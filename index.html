@@ -462,6 +462,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #stage.meeting[data-decision="revise"] #meeting-minutes{color:#ffddac;border-color:#e8b880}
 #mock-card{margin-block:22px}#mock-card h2,#mock-view h2{margin-top:0}.mock-links{display:flex;gap:12px;flex-wrap:wrap}.mock-links a{min-width:100px;text-align:center}
 #mock-form fieldset{padding:0;border:0;margin:0 0 18px;min-width:0}#mock-stem{font-weight:700;font-size:1.16rem;margin-bottom:14px}#mock-options{display:grid;gap:8px}#mock-options label{display:flex;gap:12px;align-items:baseline;background:#292435;border:1px solid #706583;border-radius:5px;color:#fcf5ff;padding:12px;cursor:pointer}#mock-options label:has(:checked){border-color:#cbf39a}#mock-options input{accent-color:#b1dc83}.mock-active .blaster .weapon{width:64px;max-height:40px}.mock-active .blaster .choice-name{font-weight:bold;overflow-wrap:anywhere;line-height:1.25}.mock-active .answer-rack .blaster{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 32px;height:auto;min-height:62px}.mock-active .blaster .option-row{pointer-events:none}#mock-review-list details{padding:.8em 0;border-top:1px solid #655975}#mock-review-list summary{cursor:pointer}#mock-view{padding-block:20px}#mock-verdict{margin-block:14px}
+#mock-timer-bar{position:sticky;top:0;z-index:16;display:flex;pointer-events:none;justify-content:flex-end;max-width:1180px;margin-inline:auto;padding:8px clamp(12px,3vw,26px) 0}
+#mock-timer-bar[hidden]{display:none}
+#mock-timer{border:1px solid #8d7daf;border-radius:6px;background:#211a30;color:#f6eeff;padding:7px 10px;white-space:nowrap;font:700 14px monospace;font-variant-numeric:tabular-nums}
+#mock-timer[data-low="true"]{border-color:#eac189;color:#ffdbad}
 </style>
 </head>
 <body>
@@ -479,6 +483,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     </button>
   </div>
 </div></header>
+<div id="mock-timer-bar" hidden><div id="mock-timer" role="timer" aria-live="off" aria-label="Exam time remaining"></div></div>
 <div id="award-toast" role="status" aria-live="polite" hidden></div>
 <main id="home" class="wrap" hidden>
   <div id="shuttle-lane" aria-hidden="true">
@@ -709,7 +714,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2 id="mock-card-title">Mock Exam</h2><p id="mock-progress">84 questions · Infectious diseases</p>
     <div class="mock-links"><a class="play-link" id="mock-active-link" href="#mock/active">Active</a>
     <a class="next-link" id="mock-classic-link" href="#mock/classic">Classic</a></div>
-    <p>Play in the battle arena or answer the same questions in Classic mode.</p>
+    <p>You have 90 minutes in either mode. The clock starts when you enter and keeps running if you leave.</p>
   </section>
   <footer class="creator-footer">
     <p>build by <strong>Meshari Sufyani</strong></p>
@@ -14079,7 +14084,7 @@ function tickThinking() {
 }
 function startThinking() {
   stopThinking();
-  if (inCannonDemo()) return;
+  if (mockMode || inCannonDemo()) return;
   shownSecond = 0;
   remaining = thinkingWindow;
   deadline = performance.now()+remaining;
@@ -15954,8 +15959,13 @@ const mockRounds = mockItems.map((item,i) => ({
   choices:item.opts.map((name,n)=>({id:"ABC"[n], name}))
 }));
 const mockSaveKey = "id-mock-v1";
+const mockDuration = 90 * 60 * 1000;
+const mockTimerBar = byId("mock-timer-bar");
+const mockTimer = byId("mock-timer");
 let mockMode = null;
 let mockAnswers = [];
+let mockDeadline = null;
+let mockClockTask;
 let mockClassicIndex = 0;
 let mockStored = true;
 function refreshMockAnswers() {
@@ -15963,14 +15973,47 @@ function refreshMockAnswers() {
   if(raw == null || !mockStored) return;
   try {
     const value = JSON.parse(raw);
-    if(Array.isArray(value) && value.length<=mockItems.length && value.every(a=>["A","B","C"].includes(a))) mockAnswers=value;
+    // Older installations stored only the answers. Keep those responses when starting the timer.
+    const answers = Array.isArray(value) ? value : value?.answers;
+    if(Array.isArray(answers) && answers.length<=mockItems.length && answers.every(a=>["A","B","C"].includes(a))) {
+      mockAnswers=answers;
+      mockDeadline=Number.isSafeInteger(value.deadline) && value.deadline>0 ? value.deadline : null;
+    }
   } catch {}
 }
+function persistMockAttempt() {
+  mockStored=savePreference(mockSaveKey,JSON.stringify({answers:mockAnswers,deadline:mockDeadline}));
+}
+function mockTimeExpired() {
+  return mockDeadline !== null && Date.now()>=mockDeadline && mockAnswers.length<mockItems.length;
+}
+function mockFinished() {
+  return mockAnswers.length===mockItems.length || mockTimeExpired();
+}
+function syncMockTimer(fromRoute = false) {
+  clearTimeout(mockClockTask);
+  mockTimerBar.hidden=!mockMode || mockAnswers.length===mockItems.length || mockDeadline===null;
+  if(mockTimerBar.hidden) return;
+  const ms=mockDeadline-Date.now();
+  if(ms<=0){
+    mockTimerBar.hidden=true;
+    if(!fromRoute) route();
+    return;
+  }
+  const seconds=Math.ceil(ms/1000);
+  const clock=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60];
+  mockTimer.textContent="Time left "+clock.map(n=>String(n).padStart(2,"0")).join(":");
+  mockTimer.dataset.low=String(seconds<=300);
+  mockClockTask=setTimeout(syncMockTimer,ms-(seconds-1)*1000);
+}
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden && mockMode && !mockTimerBar.hidden) syncMockTimer();
+});
 function saveMockChoice(index,choice) {
   refreshMockAnswers();
-  if(index!==mockAnswers.length || !["A","B","C"].includes(choice)) return false;
+  if(mockFinished() || index!==mockAnswers.length || !["A","B","C"].includes(choice)) return false;
   mockAnswers.push(choice);
-  mockStored=savePreference(mockSaveKey,JSON.stringify(mockAnswers));
+  persistMockAttempt();
   return true;
 }
 function mockScore() {
@@ -15978,26 +16021,28 @@ function mockScore() {
 }
 function updateMockCard() {
   const n=mockAnswers.length, total=mockItems.length;
-  byId("mock-progress").textContent = n===total ? "Completed · "+mockScore()+" / "+total :
-    n ? n+" / "+total+" answered · Resume in either mode" : total+" questions · Infectious diseases";
-  byId("mock-classic-link").textContent=n===total?"View results":"Classic";
-  byId("mock-active-link").hidden=n===total;
+  const finished=mockFinished();
+  byId("mock-progress").textContent = finished ? (mockTimeExpired() ? "Time is up" : "Completed")+" · "+mockScore()+" / "+total :
+    mockDeadline!==null || n ? n+" / "+total+" answered · Resume in either mode" : total+" questions · Infectious diseases";
+  byId("mock-classic-link").textContent=finished?"View results":"Classic";
+  byId("mock-active-link").hidden=finished;
 }
 function showMockClassic() {
   const i=mockAnswers.length,item=mockItems[i],form=byId("mock-form");
-  const finished=i===mockItems.length;
+  const finished=mockFinished();
   form.hidden=finished;
   byId("mock-report").hidden=!finished;
   byId("mock-heading").textContent=finished?"Exam results":"Mock Exam · Classic";
   if(finished){
-    byId("mock-grade").textContent=mockScore()+" / "+i+" correct · "+Math.round(mockScore()/i*100)+"%";
+    const total=mockItems.length, score=mockScore();
+    byId("mock-grade").textContent=(i<total ? "Time is up · " : "")+score+" / "+total+" correct · "+Math.round(score/total*100)+"%"+(i<total ? " · "+(total-i)+" unanswered" : "");
     const list=byId("mock-review-list");
     list.replaceChildren();
     mockItems.forEach((q,n)=>{
       const chosen=mockAnswers[n],right=chosen===q.key;
       const section=document.createElement("details");
-      section.append(textNode("summary","Q"+(n+1)+" · "+(right?"Correct":"Incorrect")+" · "+q.topic),
-        textNode("p",q.q),textNode("p","Your answer: "+q.opts["ABC".indexOf(chosen)]));
+      section.append(textNode("summary","Q"+(n+1)+" · "+(right?"Correct":chosen?"Incorrect":"Unanswered")+" · "+q.topic),
+        textNode("p",q.q),textNode("p",chosen?"Your answer: "+q.opts["ABC".indexOf(chosen)]:"No answer submitted."));
       if(!right) section.append(textNode("p","Correct answer: "+q.correct));
       section.append(textNode("p",q.why));list.append(section);
     });
@@ -16021,7 +16066,7 @@ byId("mock-form").addEventListener("submit",event=>{
   if(choice) {saveMockChoice(mockClassicIndex,choice);route();}
 });
 byId("mock-restart").addEventListener("click",()=>{
-  mockAnswers=[];mockStored=savePreference(mockSaveKey,"[]");location.hash="#mock";
+  mockAnswers=[];mockDeadline=null;persistMockAttempt();location.hash="#mock";
 });
 byId("mock-continue").addEventListener("click",()=>route());
 function renderMockVerdict(item,chosen){
@@ -16047,8 +16092,14 @@ function route(){
   cancelMotion();
   const [type,lectureId,roundId]=location.hash.slice(1).split("/");
   mockMode=type==="mock" && ["active","classic"].includes(lectureId) ? lectureId : null;
-  refreshMockAnswers();updateMockCard();
-  const mockArena=mockMode==="active" && mockAnswers.length<mockItems.length;
+  refreshMockAnswers();
+  if(mockMode && mockDeadline===null && !mockFinished()) {
+    mockDeadline=Date.now()+mockDuration;
+    persistMockAttempt();
+  }
+  updateMockCard();
+  syncMockTimer(true);
+  const mockArena=mockMode==="active" && !mockFinished();
   const mockPlain=!!mockMode && !mockArena;
   byId("mock-view").hidden=!mockPlain;
   byId("mock-verdict").hidden=true;
